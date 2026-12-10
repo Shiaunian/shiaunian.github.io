@@ -6,82 +6,110 @@
   <title>T2主頁面</title>
   <style>
     :root {
-        --brand: #4b4e8a;
-        --bg: #f4f5fa;
-        --card: #ffffff;
-        --muted: #a3a6b3;
-        --input: #e9ecf4;
-        --radius: 16px;
-        --title-size: 23px;
-        --btn-height: 47px;
+        --brand: #4b56a8;
+        --bg: #090c12;
+        --card: #111621;
+        --panel: #151c2b;
+        --panel-deep: #0d121c;
+        --border: #242d3f;
+        --border-subtle: #26324a;
+        --muted: #9ba9c4;
+        --input: #141c2b;
+        --radius: 18px;
+        --title-size: 22px;
+        --btn-height: 46px;
 
-        /* ↓↓↓ 新增：統一管控字級 ↓↓↓ */
-        --title-font-size: var(--title-size); /* 主畫面大標（沿用你的 --title-size） */
-        --modal-title-font-size: 25px;       /* Modal 頂部標題 */
-        --subtitle-font-size: 18px;          /* 區塊副標題（含面板 h2 / .section-title） */
-        --content-font-size: 15px;           /* 一般內容（.note / .notice-item / 跑馬燈） */
-        --small-note-font-size: 13px;         /* 特殊變小 */
-        
+        /* 統一管控字級 */
+        --title-font-size: var(--title-size);
+        --modal-title-font-size: 19px;
+        --subtitle-font-size: 16px;
+        --content-font-size: 15px;
+        --small-note-font-size: 13px;
     }
 
-    body{
-      margin:0; height:100vh;
-      display:flex; align-items:center; justify-content:center;
-      background:#555;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,"Microsoft JhengHei",sans-serif;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #090c12;
+      color: #e6ecf8;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+    }
+
     .phone {
-        width: min(420px, 94vw);
-        max-width: 100%;
-        box-sizing: border-box;
-        background: var(--card);
-        border-radius: 0px;
-        box-shadow: 0 6px 22px rgba(0,0,0,.25);
-        padding: 50px 7px 44px;
-        display: flex;
-        flex-direction: column;
-        gap: 0px;
-        position: relative;
-    }
-    .title-row {
-        display:flex; justify-content:center; gap:10px; color:var(--brand);
-        font-weight:800; font-size:var(--title-font-size); text-align:center; align-items:center;
-        margin: 0 12px 6px;
+      width: min(420px, 94vw);
+      max-width: 100%;
+      background: #111621;
+      border: 1px solid #242d3f;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .55);
+      padding: 24px 12px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
     }
 
-    .title-row img{width:22px;height:22px;}
+    .title-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      color: #f1f5ff;
+      font-weight: 800;
+      font-size: var(--title-font-size);
+      text-align: center;
+      letter-spacing: .04em;
+      margin: 0 12px 0;
+      line-height: 1.25;
+    }
+
+    .title-row img {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
+    }
+
     .welcome {
       text-align: center;
-      font-weight: 800;
-      color: #0f7a3b;
-      margin: -4px 0 -3px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #5eead4;
+      letter-spacing: .04em;
+      margin: -2px 0 2px;
     }
 
-    /* 跑馬燈（紅光外框 + 文字漸變動畫，穩定版） */
-    .marquee{
+    /* 跑馬燈（深色高對比沉穩版） */
+    .marquee {
       position: relative;
-      margin: 2px 6px;
-      border-radius: 14px;
-      padding: 6px 12px;
-      height: 18px;
-      line-height: 18px;
+      margin: 0 2px;
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 34px;
+      display: flex;
+      align-items: center;
       overflow: hidden;
-
-      /* 外框：內底色 + 漸層外框 */
-      border: 2px solid transparent;
-      background:
-        linear-gradient(#c8cce1, #c8cce1) padding-box,
-        linear-gradient(120deg, #ff3b3b, #ff7a7a, #ff3b3b) border-box;
-
-      background-size: auto, 300% 300%;
-      animation: marqueeGlow 3s linear infinite;
-
-      box-shadow: 0 0 10px rgba(255,59,59,.35);
+      background: #171e2d;
+      border: 1px solid #303d58;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
     }
 
-
-    /* 新版跑馬燈軌道 */
-    .marquee-track{
+    .marquee-track {
       display: flex;
       align-items: center;
       width: max-content;
@@ -89,152 +117,179 @@
       animation: marqueeMove 18s linear infinite;
     }
 
-    .marquee-text{
+    .marquee::before,
+    .marquee::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .marquee::before { left: 0; background: linear-gradient(90deg, #171e2d, transparent); }
+    .marquee::after { right: 0; background: linear-gradient(270deg, #171e2d, transparent); }
+
+    .marquee-text {
       display: inline-block;
-      font-size: var(--content-font-size);
-      font-weight: 800;
-      color: #2f3161;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5ff;
+      letter-spacing: .02em;
       flex: 0 0 auto;
-      padding-right: 80px; /* 兩段文字中間的間距 */
+      padding-right: 80px;
     }
 
-    /* 跑馬燈文字（一定顯示的基礎樣式） */
-    .marquee-text{
-      display: inline-block;
-      font-size: var(--content-font-size);
-      font-weight: 800;
-      color: #2f3161;
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    /* 支援漸層文字才啟用動畫 */
-    @supports (-webkit-background-clip:text) or (background-clip:text){
-      .marquee-text{
-        background: linear-gradient(
-          90deg,
-          #ff2d2d,
-          #ff7eb9,
-          #9b5cff,
-          #4f6dff,
-          #0b2cff,
-          #5fd3ff,
-          #ff2d2d
-        );
-        background-size: 400% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: marqueeTextGradient 6s linear infinite;
-      }
-    }
-
-    /* 外框流光動畫 */
-    @keyframes marqueeGlow{
-      0%   { background-position: 0% 0%, 0% 50%; }
-      50%  { background-position: 0% 0%, 100% 50%; }
-      100% { background-position: 0% 0%, 0% 50%; }
-    }
-
-    /* 文字漸變動畫 */
-    @keyframes marqueeTextGradient{
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-    @keyframes marqueeMove{
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-
-
-    /* 功能鈕 */
+    /* 功能鈕（維持原本 3 欄＋崗位滿版排列與均衡比例） */
     .grid {
-      display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin: 5px 6px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 2px;
     }
+
     .btn {
-      display:flex; align-items:center; justify-content:center;
-      background: var(--brand); color:#fff; border:none; border-radius:14px;
-      font-size:18px; font-weight:800; letter-spacing:.2em; cursor:pointer;
-      height: 33px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand);
+      color: #fff;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-indent: .14em;
+      cursor: pointer;
+      height: 40px;
+      padding: 0 6px;
+      box-sizing: border-box;
+      transition: background-color .16s ease, border-color .16s ease, transform .1s ease, box-shadow .16s ease;
     }
-    .btn:active{ transform:scale(.98); }
-    /* 按鈕顏色群組（依你截圖） */
-    .btn-rule { background:#b73a3a; }                              /* 紅：規定 */
-    .btn-check { background:#2f6b2f; }                             /* 綠：檢疫物 */
-    .btn-link  { background:#d68b2f; }                             /* 橘：連結 */
-    .btn-post, .btn-xray { background:#767acf; } /* 藍：崗位/X光 */
-    .btn-post { grid-column: 1 / -1; }
-    .btn-tutorial { background:#2b2b2b; color:#fff; }              /* 黑灰：教程 */
-    .btn-challenge { background:#c7a64a; color:#fff; }             /* 金：動植物大挑戰 */
-    .btn-logout    { background:#a12a5e; color:#fff; }             /* 紫紅：登出 */
+    .btn:active { transform: scale(.97); }
+    .btn:focus-visible { outline: 2px solid #93a3ff; outline-offset: 2px; }
 
+    /* 深色高對比按鈕群組（保留原有色系辨識） */
+    .btn-rule { background: #2a171c; border-color: #b8444e; color: #ffdbe0; }
+    .btn-rule:hover { background: #3a1f26; border-color: #e05a65; box-shadow: 0 0 0 1px rgba(224, 90, 101, .28); }
 
-    /* 最新公告區 */
+    .btn-check { background: #13271f; border-color: #2f855a; color: #d1fae5; }
+    .btn-check:hover { background: #1a362a; border-color: #48bb78; box-shadow: 0 0 0 1px rgba(72, 187, 120, .26); }
+
+    .btn-link { background: #2a2012; border-color: #c27d28; color: #fde8c8; }
+    .btn-link:hover { background: #392b17; border-color: #e59a38; box-shadow: 0 0 0 1px rgba(229, 154, 56, .26); }
+
+    .btn-post { grid-column: 1 / -1; background: #1e2444; border-color: #6f77d6; color: #eef0ff; }
+    .btn-post:hover { background: #28305b; border-color: #8e96f2; box-shadow: 0 0 0 1px rgba(142, 150, 242, .28); }
+
+    .btn-xray { background: #18203a; border-color: #5b69b8; color: #e0e7ff; }
+    .btn-xray:hover { background: #222c4f; border-color: #7d8ce0; box-shadow: 0 0 0 1px rgba(125, 140, 224, .26); }
+
+    .btn-tutorial { background: #1c2330; border-color: #4b5770; color: #e2e8f0; }
+    .btn-tutorial:hover { background: #263042; border-color: #6e7d9c; box-shadow: 0 0 0 1px rgba(110, 125, 156, .26); }
+
+    .btn-challenge { background: #292313; border-color: #b5943c; color: #fef0c7; font-size: 14.5px; letter-spacing: .08em; text-indent: .08em; }
+    .btn-challenge:hover { background: #372f19; border-color: #d9b452; box-shadow: 0 0 0 1px rgba(217, 180, 82, .26); }
+
+    .btn-logout { background: #291623; border-color: #a63b69; color: #fce7f3; font-size: 14.5px; letter-spacing: .16em; text-indent: .16em; }
+    .btn-logout:hover { background: #391e30; border-color: #cf5489; box-shadow: 0 0 0 1px rgba(207, 84, 137, .26); }
+
+    /* 最新公告區（深色俐落卡片） */
     .panel {
-      margin: 3px 6px 4px;
-      background-image: url("https://res.cloudinary.com/dzj7ghbf6/image/upload/v1772783403/%E6%98%9F%E7%A9%BA%E8%97%8D_uxti59.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      border:1px solid #e3e6f2;
-      border-radius:14px;
-      padding:10px 12px;
+      margin: 0 2px;
+      background: #151b28;
+      border: 1px solid #263044;
+      border-radius: 14px;
+      padding: 11px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
     }
 
     .panel h2 {
-      margin: 0 0 8px;
-      font-size: var(--subtitle-font-size);
-      color: #ffffff;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      color: #eef2ff;
       text-align: center;
     }
 
-    .notice-box{
-      height: 275px;
+    .notice-box {
+      height: 300px;
       overflow-y: auto;
       overflow-x: hidden;
-      background:#fff; border:1px solid #e3e6f2; border-radius:10px; padding:8px;
+      background: #0d121c;
+      border: 1px solid #20293b;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #36435e transparent;
     }
 
-    .notice-item{
-      padding:8px 4px; border-bottom:1px dashed #e3e6f2; font-size: var(--content-font-size); color:#333; line-height: 1.6;
+    .notice-box::-webkit-scrollbar { width: 6px; }
+    .notice-box::-webkit-scrollbar-track { background: transparent; }
+    .notice-box::-webkit-scrollbar-thumb { background: #36435e; border-radius: 999px; }
+
+    .notice-item {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: #161d2c;
+      border: 1px solid #263148;
+      font-size: 14px;
+      color: #e4ebf7;
+      line-height: 1.66;
+      overflow-wrap: anywhere;
     }
 
-    .notice-item:last-child{ border-bottom:none; }
+    .notice-item:has(.new-badge) {
+      background: #1a2234;
+      border-color: #313e5c;
+      border-left: 3px solid #e11d48;
+    }
 
     .notice-main {
-      font-weight: 600;
-      color: #333;
+      font-weight: 700;
+      color: #f3f6ff;
     }
 
     .notice-detail {
       display: block;
       margin-top: 7px;
-      padding: 6px 8px;
-      border-left: 3px solid #e3e7ef;
-      border-radius: 0 7px 7px 0;
-      background: #f8f9fc;
-      color: #566072;
+      padding: 7px 10px;
+      border-left: 3px solid #52628a;
+      border-radius: 0 8px 8px 0;
+      background: #101623;
+      color: #c5cfe3;
       font-size: 13px;
-      line-height: 1.75;
+      line-height: 1.72;
     }
 
-    .notice-key {
-      color: #c93f3f;
+    .notice-key,
+    #notices .notice-item span[style*="color:#c93f3f"] {
+      color: #ff8a8a !important;
       font-weight: 700;
     }
 
     .notice-list {
       display: block;
       margin-top: 7px;
-      padding: 7px 9px;
-      border-radius: 7px;
-      background: #f8f9fc;
-      color: #4e596b;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #101623;
+      border: 1px solid #232d42;
+      color: #c8d2e6;
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.76;
     }
 
     .notice-list-row {
@@ -243,18 +298,19 @@
     }
 
     .notice-list-row + .notice-list-row {
-      border-top: 1px dashed #dfe4ec;
+      border-top: 1px dashed #2b3750;
     }
 
     .new-badge {
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
-      background: #ff3b3b;
+      background: #e11d48;
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 6px;
+      letter-spacing: .04em;
+      padding: 2px 7px;
       border-radius: 999px;
       margin-right: 5px;
       vertical-align: middle;
@@ -266,88 +322,420 @@
       white-space: nowrap;
       padding: 2px 7px;
       border-radius: 999px;
-      background: #e8edf5;
-      color: #53627a;
+      background: #232e44;
+      border: 1px solid #33425e;
+      color: #b5c4df;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.4;
       margin-right: 5px;
       vertical-align: middle;
     }
 
-    
-    /* ===== 崗位 Modal 第一張勤務須知原型樣式 ===== */
-    #modal-post .duty-card-prototype {
-      max-width: 100%;
-      box-sizing: border-box;
-      padding: 0;
-      overflow: hidden;
-      border: 1px solid #dfe3f0;
-      border-top: 3px solid #767acf;
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 3px 10px rgba(42, 48, 90, 0.06);
-      margin-bottom: 12px;
+    #notices .view-btn {
+      background: #243154;
+      color: #eaf0ff;
+      border: 1px solid #5c72b5;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 12px;
+      margin-top: 4px;
+      transition: background-color .15s ease, border-color .15s ease;
     }
 
-    #modal-post .duty-card-prototype .duty-card-header {
+    #notices .view-btn:hover {
+      background: #314372;
+      border-color: #849be0;
+    }
+
+    
+    /* ===== 崗位、規定 & X光 Modal 共用深色結構化閱讀卡片樣式 ===== */
+    #modal-post .modal-body,
+    #modal-rule .modal-body,
+    #modal-xray .modal-body {
+      background: #0e131d;
+    }
+
+    #modal-post .post-summary-card,
+    #modal-rule .post-summary-card,
+    #modal-xray .post-summary-card {
+      background: linear-gradient(180deg, #1b2238 0%, #151b2b 100%);
+      border: 1px solid #354166;
+      border-top: 3px solid #767fd9;
+      border-radius: 14px;
+      padding: 12px 14px 13px;
+      margin: 0 0 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    #modal-rule .post-summary-card {
+      background: linear-gradient(180deg, #291a21 0%, #191721 100%);
+      border-color: #593039;
+      border-top-color: #d4525d;
+    }
+
+    #modal-post .post-summary-top,
+    #modal-rule .post-summary-top,
+    #modal-xray .post-summary-top {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
-      background: #f4f6fb;
-      border-bottom: 1px solid #e9ecf5;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
-    #modal-post .duty-card-prototype .duty-card-icon {
+    #modal-post .post-summary-badge,
+    #modal-rule .post-summary-badge,
+    #modal-xray .post-summary-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      color: #59639a;
+      background: #4e59ad;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    #modal-rule .post-summary-badge {
+      background: #b83c47;
+    }
+
+    #modal-post .post-summary-title,
+    #modal-rule .post-summary-title,
+    #modal-xray .post-summary-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f3f6ff;
+    }
+
+    #modal-post .post-summary-lead,
+    #modal-rule .post-summary-lead,
+    #modal-xray .post-summary-lead {
+      margin: 0 0 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #2f3b54;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #c3cde3;
+    }
+
+    #modal-rule .post-summary-lead {
+      border-bottom-color: #4e2d35;
+    }
+
+    #modal-post .post-summary-list,
+    #modal-rule .post-summary-list,
+    #modal-xray .post-summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    #modal-post .post-summary-item,
+    #modal-rule .post-summary-item,
+    #modal-xray .post-summary-item {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #e6ecf8;
+    }
+
+    #modal-post .post-summary-item::before,
+    #modal-rule .post-summary-item::before,
+    #modal-xray .post-summary-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #848ee6;
+    }
+
+    #modal-rule .post-summary-item::before {
+      background: #e06b74;
+    }
+
+    #modal-post .post-group-card,
+    #modal-rule .post-group-card,
+    #modal-xray .post-group-card {
+      background: #151c2b;
+      border: 1px solid #26324a;
+      border-radius: 13px;
+      margin: 0 0 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    #modal-post .post-group-header,
+    #modal-rule .post-group-header,
+    #modal-xray .post-group-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      background: #1b2336;
+      border-bottom: 1px solid #293650;
+    }
+
+    #modal-rule .post-group-header {
+      background: #231922;
+      border-bottom-color: #3e2832;
+    }
+
+    #modal-post .post-group-bar,
+    #modal-rule .post-group-bar,
+    #modal-xray .post-group-bar {
+      width: 4px;
+      height: 15px;
+      border-radius: 999px;
+      background: #7e88e6;
       flex-shrink: 0;
     }
 
-    #modal-post .duty-card-prototype .section-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: #2b3054;
-      text-align: left;
+    #modal-rule .post-group-bar {
+      background: #d4525d;
     }
 
-    #modal-post .duty-card-prototype .duty-card-body {
-      padding: 4px 14px 10px;
-      text-align: left;
+    #modal-post .post-group-title,
+    #modal-rule .post-group-title,
+    #modal-xray .post-group-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f1f5ff;
+      letter-spacing: .03em;
     }
 
-    #modal-post .duty-card-prototype .note {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      margin: 0;
-      padding: 10px 2px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: #2c3246;
+    #modal-post .post-group-list,
+    #modal-rule .post-group-list,
+    #modal-xray .post-group-list {
+      padding: 2px 13px 6px;
+    }
+
+    #modal-post .post-item,
+    #modal-rule .post-item,
+    #modal-xray .post-item {
+      padding: 10px 0;
       font-size: 14px;
-      line-height: 1.65;
-      text-align: left;
+      line-height: 1.72;
+      color: #dce4f4;
       overflow-wrap: anywhere;
       word-break: normal;
     }
 
-    #modal-post .duty-card-prototype .note + .note {
-      margin-top: 0;
-      border-top: 1px solid #edf0f6;
+    #modal-post .post-item + .post-item,
+    #modal-rule .post-item + .post-item,
+    #modal-xray .post-item + .post-item {
+      border-top: 1px solid #232d42;
     }
 
-    #modal-post .duty-card-prototype .note span[style*="color:#c93f3f"] {
-      font-weight: 600;
-      line-height: inherit;
+    #modal-post .post-item-label,
+    #modal-rule .post-item-label,
+    #modal-xray .post-item-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f3f6ff;
+      margin-bottom: 3px;
+    }
+
+    #modal-post .post-scenario-badge,
+    #modal-rule .post-scenario-badge,
+    #modal-xray .post-scenario-badge {
+      display: inline-block;
+      background: #202a46;
+      color: #cbd6ff;
+      border: 1px solid #3f5080;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-right: 5px;
+      vertical-align: baseline;
+    }
+
+    #modal-rule .post-scenario-badge {
+      background: #331c22;
+      color: #ffd4da;
+      border-color: #7a3843;
+    }
+
+    #modal-post .post-scenario-arrow,
+    #modal-rule .post-scenario-arrow,
+    #modal-xray .post-scenario-arrow {
+      color: #8b96f0;
+      font-weight: 900;
+      margin-right: 5px;
+    }
+
+    #modal-rule .post-scenario-arrow {
+      color: #f0717b;
+    }
+
+    #modal-post .post-key,
+    #modal-rule .post-key,
+    #modal-xray .post-key {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    #modal-post .post-risk,
+    #modal-rule .post-risk,
+    #modal-xray .post-risk {
+      font-weight: 700;
+      color: #ff9494;
+      background: rgba(248, 113, 113, 0.16);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    #modal-post .post-viewer-row,
+    #modal-rule .post-viewer-row,
+    #modal-xray .post-viewer-row {
+      margin-top: 7px;
+    }
+
+    #modal-post .post-viewer-row .view-btn,
+    #modal-rule .post-viewer-row .view-btn,
+    #modal-xray .post-viewer-row .view-btn {
+      margin-left: 0;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .guide-sublist {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-subitem {
+      position: relative;
+      padding-left: 12px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #cbd4e6;
+    }
+
+    .guide-subitem::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #6e7b9c;
+    }
+
+    .guide-tier-list {
+      margin-top: 5px;
+      border: 1px solid #27324a;
+      border-radius: 10px;
+      background: #101623;
+      overflow: hidden;
+    }
+
+    .guide-tier-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .guide-tier-row + .guide-tier-row {
+      border-top: 1px dashed #27324a;
+    }
+
+    .guide-tier-key {
+      font-weight: 800;
+      color: #ff9494;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .guide-tier-val {
+      color: #dce4f4;
+      text-align: right;
+    }
+
+    #modal-post .post-glossary-card {
+      background: #151c2b;
+      border: 1px solid #27334c;
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin: 0 0 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    #modal-post .post-glossary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #263148;
+    }
+
+    #modal-post .post-glossary-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #eef2ff;
+    }
+
+    #modal-post .post-glossary-head .view-btn {
+      margin-left: 0;
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+
+    #modal-post .post-term-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    #modal-post .post-term-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #cfd8eb;
+    }
+
+    #modal-post .post-term-chip {
+      flex: 0 0 auto;
+      background: #1f2840;
+      color: #d6dfff;
+      border: 1px solid #394870;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #modal-post .post-term-meaning {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
 /* ===== 崗位 Modal 分頁控制與寬度安全邊界 ===== */
@@ -364,25 +752,22 @@
     }
 
     .post-tabs {
+      flex: 0 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-bottom: 12px;
-      position: sticky;
-      top: -12px;
-      z-index: 10;
-      background: #ffffff;
-      padding-top: 4px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e3e6f2;
+      margin: 0;
+      padding: 8px 12px;
+      background: #141a27;
+      border-bottom: 1px solid #263147;
       box-sizing: border-box;
       width: 100%;
     }
 
     .post-tab-btn {
-      border: 1px solid #767acf;
-      background: #ffffff;
-      color: #767acf;
+      border: 1px solid #3c4a6b;
+      background: #1a2235;
+      color: #c5d1ea;
       border-radius: 8px;
       padding: 6px 4px;
       font-size: 14px;
@@ -391,12 +776,20 @@
       white-space: nowrap;
       min-width: 0;
       text-align: center;
-      transition: all 0.2s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .post-tab-btn:hover {
+      background: #232e47;
+      border-color: #6b78c7;
+      color: #eef2ff;
     }
 
     .post-tab-btn.active {
-      background: #767acf;
+      background: #46509e;
+      border-color: #7c87e6;
       color: #ffffff;
+      box-shadow: 0 2px 8px rgba(70, 80, 158, 0.35);
     }
 
     .post-tab-panel[hidden] {
@@ -404,72 +797,163 @@
     }
 
     /* 底部兩顆 */
-    .footer-actions{
-      display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin: 3px 6px 4px;
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 2px 2px 0;
     }
-    .btn.secondary{ background:#6c6e9e; }
-    .hidden{ display:none; }
 
-    /* ====== 彈窗（手機優先） ====== */
-    .modal-overlay{
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,.45);
+    .btn.secondary { background: #6c6e9e; }
+    .hidden { display: none; }
+
+    /* ====== 彈窗（統一深色高對比風格） ====== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      background: rgba(5, 8, 14, .76);
+      backdrop-filter: blur(3px);
       display: none;
-      align-items: center; justify-content: center;
-      padding: 5px;
+      align-items: center;
+      justify-content: center;
+      padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      overflow: hidden;
       z-index: 999;
     }
-    .modal-overlay.active{ display:flex; }
-    .modal{
-      width: min(420px, 94vw);
-      max-height: 93vh;
-      max-height: 93dvh;
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      width: min(440px, 100%);
+      max-height: 85vh;
+      max-height: min(85vh, 720px, 100%);
+      max-height: min(85dvh, 720px, 100%);
       box-sizing: border-box;
-      background: #f7f8fe;
+      background: #111621;
       border-radius: 18px;
-      box-shadow: 0 8px 26px rgba(0,0,0,.35);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .66);
       overflow: hidden;
-      display: flex; flex-direction: column;
-      border: 1px solid #dfe2f2;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #2b364d;
     }
-    .modal-header{
+
+    #modal-xray-permission .modal {
+      width: min(380px, 100%);
+    }
+
+    .modal-header {
       position: relative;
-      padding: 10px 40px 8px;
-      background: #e7e9f6;
-      color:#2f3161;
+      flex: 0 0 auto;
+      padding: 13px 48px 12px;
+      background: #171e2d;
+      border-bottom: 1px solid #28334a;
+      color: #f3f6ff;
       font-weight: 800;
       text-align: center;
       font-size: var(--modal-title-font-size);
-      letter-spacing: .1em;
+      letter-spacing: .08em;
+      line-height: 1.3;
     }
 
-    .modal-close{
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      width: 34px; height: 34px; border-radius: 999px; border:none; cursor:pointer;
-      background: #2f3161; color:#fff; font-size:20px; font-weight:900; line-height:34px;
+    .modal-close {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #3c4d70;
+      cursor: pointer;
+      background: #253049;
+      color: #e8eefc;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color .15s ease, border-color .15s ease;
     }
-    .modal-body{
-      padding: 8px 12px 10px;
-      background:#fff;
-      overflow:auto;
+    .modal-close:hover {
+      background: #334263;
+      border-color: #6b7fc2;
+    }
+
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px 22px;
+      background: #0e131d;
+      color: #e4ebf7;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #36435e transparent;
+    }
+
+    @media (max-width: 420px) {
+      .modal-body {
+        padding: 12px 12px 20px;
+      }
+    }
+
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-track { background: transparent; }
+    .modal-body::-webkit-scrollbar-thumb { background: #36435e; border-radius: 999px; }
+
+    .modal-body span[style*="color:#c93f3f"] {
+      color: #ff8a8a !important;
+      font-weight: 700;
+    }
+
+    #modal-xray-permission .modal-body {
+      text-align: center;
+      padding: 22px 18px 22px;
+    }
+    #modal-xray-permission .perm-msg {
+      font-size: var(--content-font-size);
+      color: #e6ecf8;
+      margin: 0 0 20px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+    #modal-xray-permission .perm-confirm-btn {
+      width: 100%;
+      height: 44px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #4b56a8 0%, #3b448b 100%);
+      border: 1px solid #6b7bd6;
+      color: #f4f7ff;
+    }
+    #modal-xray-permission .perm-confirm-btn:hover {
+      background: linear-gradient(135deg, #5966c4 0%, #4650a3 100%);
+      border-color: #8898f0;
     }
 
     .tag{
       display:inline-block;
-      background:#c93f3f;
-      color:#fff;
-      padding:3px 8px;
+      background: #3a1d24;
+      color: #ffd4da;
+      border: 1px solid #a8404b;
+      padding:3px 9px;
       border-radius:8px;
       font-weight:800;
-      margin:10px 0 4px;
+      margin:10px 0 6px;
       font-size:13px;
     }
 
-    .tag.green{ background:#2f6b2f; }
-    .tag.orange{ background:#d68b2f; }
+    .tag.green{ background:#163226; color:#bbf7d0; border-color:#2f855a; }
+    .tag.orange{ background:#362714; color:#fde4bc; border-color:#c27d28; }
     .section-title{
-      text-align:center; font-weight:900; letter-spacing:.2em; color:#2f3161; margin:8px 0 12px;
-      font-size: var(--subtitle-font-size);
+      text-align:center; font-weight:800; letter-spacing:.14em; color:#e9effd; margin:8px 0 10px;
+      font-size: 16px;
     }
 
     /* modal 內段落更好閱讀 */
@@ -479,43 +963,44 @@
     }
 
     .note{
-      color:#333;
+      color:#dce4f4;
       line-height:1.7;
       margin:6px 0 10px;
-      font-size: var(--content-font-size);
+      font-size: 14.5px;
 
       /* 讓 1.2.3. 這種編號有對齊縮排 */
       padding-left:1.6em;
       text-indent:-1.6em;
     }
 
-    .hr{ border:0; border-top:1px dashed #dfe2f2; margin:12px 0; }
+    .hr{ border:0; border-top:1px dashed #2b3750; margin:12px 0; }
     .list{ padding-left: 1em; }
     .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
 
-    /* ===== 圖片檢視器（通用） ===== */
+    /* ===== 圖片檢視器（統一深色） ===== */
     .viewer-overlay{
-      position:fixed; inset:0; background:rgba(0,0,0,.45);
+      position:fixed; inset:0; background:rgba(5,8,14,.8); backdrop-filter:blur(3px);
       display:none; align-items:center; justify-content:center;
       padding:10px; z-index:1000;
     }
     .viewer-overlay.active{ display:flex; }
     .viewer{
-      width:min(420px,94vw); height:min(86vh,94vh);
-      background:#fff; border:1px solid #8ca0d1; border-radius:18px; overflow:hidden;
-      display:flex; flex-direction:column; box-shadow:0 8px 26px rgba(0,0,0,.35);
+      width:min(680px,94vw); height:min(86dvh,760px,94vh);
+      background:#111621; border:1px solid #2d3a54; border-radius:18px; overflow:hidden;
+      display:flex; flex-direction:column; box-shadow:0 22px 52px rgba(0,0,0,.7);
     }
     .viewer-header{
-      position:relative; background:#e7ecf7; color:#2f3161; font-weight:800;
-      padding:10px 48px 8px; border-bottom:1px solid #8ca0d1; font-size:var(--modal-title-font-size);
+      position:relative; background:#171e2d; color:#f1f5ff; font-weight:800;
+      padding:11px 48px 10px; border-bottom:1px solid #28334a; font-size:19px;
     }
     .viewer-close{
       position:absolute; right:10px; top:50%; transform:translateY(-50%);
-      width:36px; height:36px; border-radius:999px; border:1px solid #8ca0d1; background:#2f3161; color:#fff;
-      font-weight:900; font-size:20px; line-height:34px; cursor:pointer;
+      width:34px; height:34px; border-radius:999px; border:1px solid #3c4d70; background:#253049; color:#e8eefc;
+      font-weight:900; font-size:18px; line-height:32px; cursor:pointer;
     }
+    .viewer-close:hover{ background:#334263; border-color:#6b7fc2; }
     .viewer-body{
-      position:relative; flex:1; background:#fafbff; touch-action:none; /* 允許自處理手勢 */
+      position:relative; flex:1; background:#0b0f17; touch-action:none; /* 允許自處理手勢 */
     }
     .viewer-canvas{
       position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(1);
@@ -524,147 +1009,427 @@
     }
     .viewer-dots{
       display:flex; gap:12px; justify-content:center; align-items:center;
-      padding:10px 0 6px; border-top:1px solid #8ca0d1; background:#fff;
+      padding:10px 0 6px; border-top:1px solid #263148; background:#141a27;
     }
     .viewer-dot{
-      width:14px; height:14px; border-radius:999px; background:#2f3161; opacity:.35; border:2px solid #8ca0d1;
+      width:12px; height:12px; border-radius:999px; background:#5f6d8c; opacity:.55; border:1px solid #8a99ba; cursor:pointer;
     }
-    .viewer-dot.active{ opacity:1; }
+    .viewer-dot.active{ opacity:1; background:#7c89e8; border-color:#c2cbff; }
     .viewer-help{
-      text-align:center; font-size:12px; color:#111; padding:4px 0 8px;
+      text-align:center; font-size:12px; color:#9ba9c4; background:#141a27; padding:4px 0 9px;
     }
 
-    /* 小型「查看」按鈕（可放在任何段落） */
+    /* 小型「查看」按鈕（統一深色高辨識） */
     .view-btn{
-      display:inline-block; margin-left:6px; padding:2px 8px;
-      background:#2f3161; color:#fff; border:1px solid #8ca0d1; border-radius:10px;
-      font-size:12px; font-weight:800; letter-spacing:.1em; cursor:pointer;
+      display:inline-block; margin-left:6px; padding:3px 9px;
+      background:#233054; color:#eaf0ff; border:1px solid #586eb0; border-radius:8px;
+      font-size:12px; font-weight:800; letter-spacing:.08em; cursor:pointer;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
     }
+    .view-btn:hover{ background:#304273; border-color:#829be0; }
+    .view-btn:active{ transform:scale(.97); }
   
     /* ====== Global Search (Enter to search) ====== */
-    .search-wrap{ margin: 2px 6px 0; }
-    .search-input{
-      width:100%;
-      box-sizing:border-box;
-      padding:4px 10px;
-      border-radius:14px;
-      border:1px solid #dfe2f2;
-      background: var(--input);
-      font-weight:800;
-      font-size: 15px;
-      outline:none;
-
-      /* ✅ 輸入文字透明度（0~1） */
-      color: rgba(47,49,97,.75);
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 2px;
+    }
+    .search-input-box {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      box-sizing: border-box;
+      padding: 0 30px 0 11px;
+      border-radius: 10px;
+      border: 1px solid #2c3852;
+      background: #0d121c;
+      font-weight: 600;
+      font-size: 13.5px;
+      outline: none;
+      color: #eef2ff;
+      transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
     }
 
-    .search-input::placeholder{
-      /* ✅ placeholder 透明度 */
-      color: rgba(47,49,97,.35);
+    .search-input::placeholder {
+      color: #8594b0;
     }
-    .search-input:focus{ box-shadow: 0 0 0 3px rgba(47,49,97,.18); }
+    .search-input:focus {
+      border-color: #6f7ee0;
+      background: #111828;
+      box-shadow: 0 0 0 3px rgba(111, 126, 224, .24);
+    }
 
-    .search-meta{ margin:0 0 8px; }
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 999px;
+      background: #2b364f;
+      color: #cfd9ee;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 22px;
+      padding: 0;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .search-clear-btn.visible { display: inline-flex; }
+    .search-clear-btn:hover { background: #3d4c6e; color: #ffffff; }
+
+    .search-go-btn {
+      flex: 0 0 auto;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #5767b5;
+      background: #222c4f;
+      color: #eef2ff;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    }
+    .search-go-btn:hover { background: #2d3a69; border-color: #7d8ee3; }
+    .search-go-btn:active { transform: scale(.97); }
+
+    #modal-search .modal-body{
+      background: #0e131d;
+      padding: 10px 12px 18px;
+    }
+
+    .search-meta{
+      margin: 0 0 10px;
+      padding: 0 2px;
+      text-indent: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a7b5d1;
+      line-height: 1.5;
+    }
 
     .search-result{
-      border:1px solid #e3e6f2;
-      border-radius:12px;
-      padding:10px;
-      margin:8px 0;
-      cursor:pointer;
-      background:#fff;
+      border: 1px solid #28344d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 0 0 8px;
+      cursor: pointer;
+      background: #161d2d;
+      transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+    }
+    .search-result:hover{
+      background: #1f2940;
+      border-color: #6b7bd6;
+      box-shadow: 0 3px 10px rgba(0,0,0,.28);
     }
     .search-result:active{ transform: scale(.99); }
     .search-result .meta{
-      font-weight:900;
-      color:#2f3161;
-      margin-bottom:4px;
-      letter-spacing:.04em;
+      font-size: 13px;
+      font-weight: 800;
+      color: #b7c4ff;
+      margin-bottom: 4px;
+      letter-spacing: .03em;
     }
-    .search-result .snippet{ margin:0; }
+    .search-result .snippet{
+      margin: 0;
+      padding-left: 0;
+      text-indent: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #dce4f4;
+    }
+
+    .search-empty{
+      padding: 24px 14px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px dashed #2c3852;
+      background: #151c2b;
+      color: #9eaccc;
+      font-size: 14px;
+      line-height: 1.65;
+    }
 
     mark.search-mark{
-      background:#fff2a8;
-      padding:0 2px;
-      border-radius:4px;
+      background: #eab308;
+      color: #0f1420;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 800;
     }
 
     .search-hit{
-      outline: 3px solid rgba(201,63,63,.35);
-      border-radius:10px;
+      outline: 2px solid #f59e0b;
+      outline-offset: -2px;
+      background-color: #2a2417 !important;
+      box-shadow: 0 0 0 3px rgba(245,158,11,.2);
+      border-radius: 10px;
       scroll-margin: 80px;
+      transition: background-color .25s ease, outline-color .25s ease;
     }
 
-    /* ===== 教程：2欄卡片 ===== */
-    .tutorial-grid{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-      margin-top: 8px;
+    .post-item.search-hit{
+      padding-left: 8px;
+      padding-right: 8px;
     }
 
-    .tutorial-card{
-      border:1px solid #e3e6f2;
-      border-radius:12px;
-      padding:10px;
-      background:#fff;
+    #notices .notice-item.search-hit{
+      outline: 2px solid #f87171;
+      outline-offset: 0;
+      background-color: #262236 !important;
+      box-shadow: 0 0 0 3px rgba(248,113,113,.22);
     }
 
-    .tutorial-card .tag{
-      display:block;
-      margin:0 0 8px;
+    /* ===== 教程專屬獨立結構與深色雙欄卡片樣式（僅作用域於 #modal-tutorial） ===== */
+    #modal-tutorial .tutorial-dialog {
+      width: min(468px, 100%);
+      max-height: 85vh;
+      max-height: min(85vh, 720px, 100%);
+      max-height: min(85dvh, 720px, 100%);
+      background: #111621;
+      border: 1px solid #2b364d;
+      border-radius: 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .66);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    /* 卡片內的 note 不要有多餘間距 */
-    .tutorial-card .note{
-      margin:0;
+    #modal-tutorial .tutorial-header {
+      flex: 0 0 auto;
+    }
+
+    #modal-tutorial .tutorial-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #0e131d;
+      padding: 14px 14px 28px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    #modal-tutorial .tutorial-intro {
+      background: linear-gradient(180deg, #182033 0%, #141a29 100%);
+      border: 1px solid #2a3652;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 0 0 14px;
+    }
+
+    #modal-tutorial .tutorial-intro-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f3f6ff;
+      letter-spacing: .06em;
+      margin: 0 0 5px;
+    }
+
+    #modal-tutorial .tutorial-intro-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #aebcd6;
+    }
+
+    #modal-tutorial .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin: 0;
+    }
+
+    #modal-tutorial .tutorial-card {
+      background: #151c2b;
+      border: 1px solid #28344e;
+      border-radius: 14px;
+      padding: 14px 12px 12px;
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .24);
+      transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    #modal-tutorial .tutorial-card:hover {
+      background: #192235;
+      border-color: #4f6299;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, .32);
+    }
+
+    #modal-tutorial .tutorial-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.52;
+      color: #f1f5ff;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      padding: 0 2px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    #modal-tutorial .tutorial-view-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #212e52;
+      border: 1px solid #5369ab;
+      color: #eef3ff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-indent: .16em;
+      box-sizing: border-box;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    }
+
+    #modal-tutorial .tutorial-view-btn:hover {
+      background: #2c3e6e;
+      border-color: #7d94e0;
+    }
+
+    #modal-tutorial .tutorial-view-btn:active {
+      transform: scale(.97);
+    }
+
+    /* 奇數張數時最後一張橫跨滿欄，避免底部單邊空洞並確保好點擊 */
+    #modal-tutorial .tutorial-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      min-height: 62px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 12px;
+    }
+
+    #modal-tutorial .tutorial-card:last-child:nth-child(odd) .tutorial-card-title {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    #modal-tutorial .tutorial-card:last-child:nth-child(odd) .tutorial-view-btn {
+      width: 96px;
+      flex: 0 0 96px;
     }
 
     /* 超窄螢幕自動變 1 欄 */
-    @media (max-width:360px){
-      .tutorial-grid{ grid-template-columns: 1fr; }
+    @media (max-width: 360px) {
+      #modal-tutorial .tutorial-body {
+        padding: 12px 12px 26px;
+      }
+      #modal-tutorial .tutorial-grid {
+        grid-template-columns: 1fr;
+      }
+      #modal-tutorial .tutorial-card,
+      #modal-tutorial .tutorial-card:last-child:nth-child(odd) {
+        min-height: 60px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 13px;
+      }
+      #modal-tutorial .tutorial-card .tutorial-card-title {
+        justify-content: flex-start;
+        text-align: left;
+      }
+      #modal-tutorial .tutorial-card .tutorial-view-btn {
+        width: 88px;
+        flex: 0 0 88px;
+      }
     }
 
-    /* ===== 檢疫物 modal 局部美化（不影響其他 modal） ===== */
+    /* ===== 檢疫物 modal 深色美化 ===== */
     #modal-check .modal{
-      width: min(420px, 94vw);
-      max-height: 82vh;
-      background: #f7f8fe;
+      background: #111621;
     }
 
     #modal-check .modal-body{
-      background: #f5f7fb;
-      padding: 10px 12px 14px;
+      background: #0e131d;
+      padding: 10px 12px 24px;
     }
 
-    #modal-check .item-block{
-      background:#fff;
-      border:1px solid #e3e6f2;
-      border-radius:14px;
-      padding:10px 10px 8px;
-      margin:10px 0 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    #modal-check .section-title{
+      margin: 6px 0 8px;
     }
 
-    #modal-check .item-block .tag.green{
-      margin-top:0;
-      margin-bottom:6px;
+    #modal-check .note{
+      padding-left: 0;
+      text-indent: 0;
+      margin: 4px 0 8px;
     }
 
-    #modal-check .img-scroll{
-      display:flex;
-      gap:8px;
-      overflow-x:auto;
-      padding:6px 0 2px;
+    #modal-check .item-block {
+      background: #151c2b;
+      border: 1px solid #26324a;
+      border-radius: 14px;
+      padding: 13px 14px 11px;
+      margin: 0 0 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .24);
     }
 
-    #modal-check .img-scroll img{
-      height:200px;
-      flex:0 0 auto;
-      border-radius:10px;
-      object-fit:cover;
-      border:1px solid #dfe2f2;
-      background:#fff;
+    #modal-check .item-block .tag.green {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    #modal-check .item-block .note:last-child {
+      margin-bottom: 0;
+    }
+
+    #modal-check .img-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 4px 10px;
+      margin: 6px 0 0;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #3b4966 transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #modal-check .img-scroll img {
+      height: 152px;
+      width: auto;
+      max-width: calc(100% - 8px);
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border-radius: 10px;
+      object-fit: contain;
+      border: 1px solid #2d3a54;
+      background: #101623;
+      padding: 2px;
+      box-sizing: border-box;
     }
 
     /* 近期檢疫物橫向滑動卡片 */
@@ -672,23 +1437,45 @@
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      padding: 2px 2px 6px;
+      padding: 2px 4px 10px;
       margin-bottom: 4px;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #3b4966 transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #modal-check .recent-check-scroll::-webkit-scrollbar,
+    #modal-check .img-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #modal-check .recent-check-scroll::-webkit-scrollbar-track,
+    #modal-check .img-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #modal-check .recent-check-scroll::-webkit-scrollbar-thumb,
+    #modal-check .img-scroll::-webkit-scrollbar-thumb {
+      background: #3b4966;
+      border-radius: 999px;
     }
 
     #modal-check .recent-check-card {
-      flex: 0 0 110px;
-      background: #fff;
+      flex: 0 0 108px;
+      scroll-snap-align: start;
+      background: #171f2f;
       border-radius: 12px;
-      border: 1px solid #e3e6f2;
+      border: 1px solid #2a3650;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
     }
 
     #modal-check .recent-check-img-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #eef1f5;
+      background: #111724;
     }
 
     #modal-check .recent-check-img-wrap img {
@@ -704,9 +1491,9 @@
     }
 
     #modal-check .recent-check-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #333;
+      color: #f1f5ff;
       margin-bottom: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -715,31 +1502,41 @@
 
     #modal-check .recent-check-date {
       font-size: 11px;
-      color: #777;
+      color: #94a3c2;
     }
 
     #modal-check .text-danger{
-      color:#c93f3f;
+      color:#ff8a8a;
       font-weight:800;
     }
 
     #modal-check .intro-box{
-      background:#fff;
-      border:1px solid #e3e6f2;
-      border-radius:14px;
-      padding:10px 12px;
-      margin-bottom:12px;
+      background:#161d2c;
+      border:1px solid #273249;
+      border-radius:12px;
+      padding:9px 12px;
+      margin-bottom:10px;
     }
 
-    /* ===== 勤務 Modal 共用卡片樣式 ===== */
+    #modal-check .intro-box .note{
+      margin:0;
+      color:#d3dcf0;
+    }
+
+    /* ===== 規定 Modal 內距 ===== */
+    #modal-rule .modal-body {
+      padding: 12px 13px 24px;
+    }
+
+    /* ===== 勤務 Modal 共用深色卡片樣式 ===== */
     #modal-post .duty-card,
     #modal-xray .duty-card {
-      background: #ffffff;
-      border: 1px solid #e3e6f2;
+      background: #151c2b;
+      border: 1px solid #26324a;
       border-radius: 12px;
       padding: 12px 13px;
       margin: 0 0 12px;
-      box-shadow: 0 2px 7px rgba(47, 49, 97, 0.05);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
     }
 
     #modal-post .duty-card .tag,
@@ -761,9 +1558,261 @@
       margin-bottom: 0;
     }
 
-    #modal-post .modal-body,
+    #modal-post .modal-body {
+      padding: 10px 12px 24px;
+    }
+
     #modal-xray .modal-body {
-      padding-bottom: 24px;
+      background: #0e131d;
+      padding: 12px 13px 24px;
+    }
+
+    /* ===== 連結 Modal 深色分組卡片與互動樣式 ===== */
+    #modal-link .modal-body {
+      background: #0e131d;
+      padding: 12px 13px 20px;
+    }
+
+    #modal-link .link-section {
+      background: #151c2b;
+      border: 1px solid #26324a;
+      border-radius: 14px;
+      padding: 11px 12px 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    #modal-link .link-section + .link-section {
+      margin-top: 14px;
+    }
+
+    #modal-link .link-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #253047;
+    }
+
+    #modal-link .link-section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #modal-link .link-section-bar {
+      width: 4px;
+      height: 15px;
+      border-radius: 999px;
+      background: #e59a38;
+      flex-shrink: 0;
+    }
+
+    #modal-link .link-section-bar.lang {
+      background: #7e88e6;
+    }
+
+    #modal-link .link-section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f1f5ff;
+      letter-spacing: .04em;
+    }
+
+    #modal-link .link-section-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b5c3df;
+      background: #1f283e;
+      border: 1px solid #303d5c;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    #modal-link .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #modal-link .lang-group {
+      border: 1px solid #232e44;
+      border-radius: 11px;
+      background: #101623;
+      padding: 8px 9px 9px;
+    }
+
+    #modal-link .lang-group + .lang-group {
+      margin-top: 10px;
+    }
+
+    #modal-link .lang-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+
+    #modal-link .lang-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #dbe3ff;
+      letter-spacing: .03em;
+    }
+
+    #modal-link .lang-group-sub {
+      font-size: 11.5px;
+      color: #8f9db9;
+      font-weight: 600;
+    }
+
+    #modal-link .link-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #182032;
+      border: 1px solid #2a3752;
+      text-decoration: none;
+      color: #e9effd;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    #modal-link .link-item:hover {
+      background: #212c45;
+      border-color: #6b7bd6;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #modal-link .link-item:active {
+      transform: scale(0.99);
+    }
+
+    #modal-link .link-item:focus-visible {
+      outline: 2px solid #8292eb;
+      outline-offset: 2px;
+    }
+
+    #modal-link .link-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #332512;
+      color: #fde4bc;
+      border: 1px solid #8f6224;
+      white-space: nowrap;
+    }
+
+    #modal-link .link-pill.lang {
+      background: #1f2745;
+      color: #cfd9ff;
+      border-color: #46568f;
+    }
+
+    #modal-link .link-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    #modal-link .link-ext {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 800;
+      color: #94a3c2;
+      line-height: 1;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    #modal-link .link-item:hover .link-ext {
+      color: #b7c4ff;
+      transform: translate(2px, -2px);
+    }
+
+    #modal-link .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #modal-link .link-footer-note {
+      margin: 14px 2px 2px;
+      padding-top: 10px;
+      border-top: 1px dashed #253047;
+      text-align: center;
+      font-size: 12.5px;
+      color: #8c99b5;
+      line-height: 1.5;
+    }
+
+    /* ===== 主要長內容 Modal 統一寬度、高度上限與內部捲動 ===== */
+    #modal-rule .modal,
+    #modal-check .modal,
+    #modal-link .modal,
+    #modal-post .modal,
+    #modal-xray .modal,
+    #modal-search .modal {
+      width: min(440px, 100%);
+      max-height: 85vh;
+      max-height: min(85vh, 720px, 100%);
+      max-height: min(85dvh, 720px, 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #modal-rule .modal-header,
+    #modal-check .modal-header,
+    #modal-link .modal-header,
+    #modal-post .modal-header,
+    #modal-xray .modal-header,
+    #modal-search .modal-header {
+      flex: 0 0 auto;
+    }
+
+    #modal-rule .modal-body,
+    #modal-check .modal-body,
+    #modal-link .modal-body,
+    #modal-post .modal-body,
+    #modal-xray .modal-body,
+    #modal-search .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px 24px;
+      background: #0e131d;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    @media (max-width: 420px) {
+      #modal-rule .modal-body,
+      #modal-check .modal-body,
+      #modal-link .modal-body,
+      #modal-post .modal-body,
+      #modal-xray .modal-body,
+      #modal-search .modal-body {
+        padding: 12px 12px 20px;
+      }
     }
 
 </style>
@@ -784,11 +1833,14 @@
       </div>
     </div>
 
-    <!-- ====== 全站搜尋（按 Enter 搜尋） ====== -->
+    <!-- ====== 全站搜尋（按 Enter 或點搜尋） ====== -->
     <div class="search-wrap">
-      <input id="globalSearch" class="search-input" placeholder="搜尋：輸入字後，按Enter或換行可搜尋）" autocomplete="off" />
+      <div class="search-input-box">
+        <input id="globalSearch" class="search-input" placeholder="搜尋關鍵字（按 Enter 或點右側搜尋）" autocomplete="off" enterkeyhint="search" />
+        <button id="searchClearBtn" class="search-clear-btn" type="button" aria-label="清空搜尋">×</button>
+      </div>
+      <button id="searchGoBtn" class="search-go-btn" type="button">搜尋</button>
     </div>
-
 
     <div class="grid">
       <button class="btn btn-rule">規定</button>
@@ -799,7 +1851,6 @@
       <button class="btn btn-tutorial">教程</button>
       <button class="btn btn-xray" onclick="goToXrayAtlas()">圖鑑</button>
     </div>
-
 
     <section class="panel">
       <h2>最新公告</h2>
@@ -1045,11 +2096,11 @@
           <span id="xrayPermTitle">無法開啟圖鑑</span>
           <button class="modal-close" data-close="modal-xray-permission">X</button>
         </div>
-        <div class="modal-body" style="text-align:center; padding: 22px 18px 24px;">
-          <div style="font-size: var(--content-font-size); color:#333; margin-bottom: 22px; font-weight: 600; line-height: 1.6;">
+        <div class="modal-body">
+          <div class="perm-msg">
             此功能僅開放 X光勤務人員使用。
           </div>
-          <button class="btn" style="width:100%; height: var(--btn-height); margin:0 auto; background: var(--brand);" onclick="closeModal('modal-xray-permission')">我知道了</button>
+          <button type="button" class="btn perm-confirm-btn" data-close="modal-xray-permission" onclick="closeModal('modal-xray-permission')">我知道了</button>
         </div>
       </div>
     </div>
@@ -1062,126 +2113,8 @@
           <button class="modal-close" data-close="modal-rule">X</button>
         </div>
         <div class="modal-body">
-          <div class="section-title">重要規定</div>
-
-          <div class="notice-item">離開哨位、併哨聊天、靠花台、坐或靠電走道、有任何勤務疏失，應完成而未完成、該知道卻不知道，<span style="color:#c93f3f;">一律打掃備勤室7天</span>。</div>
-          <div class="tag">【通行證公務門】</div>
-          <p class="note">公務門進出，切記要注意門有沒有關好，沒關好會是嚴重缺失。</p>
-          <p class="note">在管制區應將通行證佩掛在正面腰部以上之明顯處，不得逾期、越區、冒用、轉借他人及從事與職務不符活動，<span style="color:#c93f3f;">違者暫停權限1-6個月</span>，重則撤銷通行證。</p>
-          <p class="note">機場證件遺失通行證，需通報航警局勤指中心 電話:<span style="color:#c93f3f;">03-3982177</span>。遺失通行證費用為<span style="color:#c93f3f;">2000元</span>。</p>
-          <p class="note"><span style="color:#c93f3f;">注意：</span><span style="color:#272cd0;">出國須繳交通行證至主任辦公室，歸國後取回。上班未帶證件者，下班後證件需放置主任辦公室一週。</span></p>
-
-          <div class="tag">【休假須知】</div>
-          <p class="note">跨月排假<span style="color:#c93f3f;">務必符合勞基法</span>，跨月天數照算，我們沒有歸零。</p>
-
-          <p class="note" style="font-size:var(--small-note-font-size);margin:2px 0 4px;">
-          若同仁有請假／換假需求，須於<span style="color:#c93f3f;">下週四以前提出</span>，並完成換假程序。
-          </p>
-
-          <p class="note" style="font-size:var(--small-note-font-size);margin:2px 0 4px;">
-          無論任何理由、任何因素，請調換假者需自行協調同仁調換班，雙方確認後，皆須<span style="color:#c93f3f;">告知主管</span>。
-          </p>
-
-          <p class="note" style="font-size:var(--small-note-font-size);margin:2px 0 4px;">
-          <span style="color:#c93f3f;">嚴禁臨時請假、調假、應到未到而導致缺勤！</span>
-          </p>
-
-          <p class="note" style="font-size:var(--small-note-font-size);margin:2px 0 4px;">
-          但天災、人禍等<span style="color:#c93f3f;">不可抗之因素</span>除外，需提出<span style="color:#c93f3f;">相關證明文件</span>，以利後續辦理病／事假。
-          </p>
-
-          <p class="note" style="font-size:var(--small-note-font-size);margin:2px 0 4px;">
-          若是找代班者，需符合<span style="color:#c93f3f;">勞基法規範。</span>。
-          </p>
-
-          <p class="note">遲到未參與勤教(07:13之後) 修正取消次月必休2天。</p>
-          <p class="note"><span style="color:#c93f3f;">7:30以後</span> 修正取消次月必休2天選休2天。</p>
-          <p class="note"><span style="color:#c93f3f;">8:00以後</span> 修正取消次月必休2天選休4天。</p>
-          <p class="note"><span style="color:#c93f3f;">8:30以後</span> 修正取消次月必休2天選休6天。</p>
-          <p class="note"><span style="color:#c93f3f;">應到班而未到班將依規定輪值15天的A分流2或是清運，且2個月不得選假</span>。</p>
-          <p class="note">如果當日休假是本來沒有劃休的假，屬於預排假，<span style="color:#c93f3f;">請隨時注意訊息，假設臨時有同事沒辦法來上班</span>，需要支援出勤。</p>
-
-        <div class="notice-item">若同仁有請假需求，務必自尋代班同仁，<span style="color:#c93f3f;">切勿無故缺勤</span>。
-            <button type="button" class="view-btn"
-              data-viewer-title="工作內容"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760762438/%E8%AB%8B%E5%81%87%E8%A6%8F%E5%AE%9A01_aqdlve.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760762437/%E8%AB%8B%E5%81%87%E8%A6%8F%E5%AE%9A02_hxpyou.jpg,">
-              工作內容
-            </button>
-        </div>
-
-          <div class="tag">【辦公室】</div>
-          <p class="note">二處辦公室是高幹及其他單位使用區域，未告知主管、未經同意不得隨意進出任意使用。</p>
-
-          <div class="tag">【上下班打卡】</div>
-          <p class="note">上下班使用人臉辨識。
-            <button type="button" class="view-btn"
-              data-viewer-title="使用人臉辨識"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1759027394/%E4%BA%BA%E8%87%89%E8%BE%A8%E8%AD%98%E6%89%93%E5%8D%A1%E7%95%AB%E9%9D%A2_w27zsp.jpg,">
-              查看
-            </button>
-          </p>
-
-
-          <hr class="hr" />
-          <div class="section-title">注意事項</div>
-
-          <div class="tag">【群組分類】</div>
-          <p class="note"><b>T2日班群組</b>（用於重要事項每日都要看的大群）</p>
-          <p class="note">再次提醒主管在群組發的任何重要事項，請仔細閱讀並且<span style="color:#c93f3f;">點個貼圖確認</span>有收到訊息。</p>
-          <p class="note"><b>群組大小事</b>（如有訂便當都會在這裡統一訂）</p>
-
-          <div class="tag">【主管聯繫】</div>
-          <p class="note">新進同仁務必加入主管 Line，任何問題若有疑問請找主管討論。</p>
-          <p class="note">有任何工作上問題需當日值班主管協助，盡可能在<span style="color:#c93f3f;">上班時間詢問</span>，或晚上十點以前，切勿凌晨或休假時間傳訊息給主管。</p>
-
-          <div class="tag">【資料繳交時間】</div>
-          <p class="note">需交給主管的資料請於<span style="color:#c93f3f;">當日下午三點前繳交</span>，超過下午三點者，於隔天繳交，<span style="color:#c93f3f;">下午三點後一律不收件</span>！！！如隔日休假，<span style="color:#1765ca;">可交代同仁代為繳交</span>。</p>
-          <p class="note">每月繳交時數表請按照序號擺放（序號請參考每月假表）。</p>
-
-          <div class="tag">【備勤室使用規定】</div>
-          <p class="note">私人物品請勿隨意放置，離開前桌面東西未清，椅子未歸位者備勤室輪值分流2（2天）。</p>
-          <p class="note">備勤室外的工業用電風扇應移至正確位置，公共區域請大家共同維護。
-            <button type="button" class="view-btn"
-              data-viewer-title="工業用電風扇"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1758760285/%E4%BC%91%E6%81%AF%E5%AE%A4%E5%A4%96%E9%9D%A2%E9%9B%BB%E9%A2%A8%E6%89%87_o37skt.jpg,">
-              查看
-            </button>
-          </p>
-          <p class="note">B哨打掃備勤室分配"請參閱備勤室公佈欄"，完成請找各線 X 光驗收。</p>
-
-          <div class="tag">【置物櫃管理】</div>
-          <p class="note">主管指派置物櫃後，會給予櫃子磁鐵填寫姓名（費用25元）。</p>
-          <p class="note">嚴禁在置物櫃上<span style="color:#c93f3f;">張貼貼紙</span>，若有人員離職會做適當的調整。</p>
-          <p class="note">擦拭置物櫃時，<span style="color:#c93f3f;">請把髒污擦乾淨</span>。
-            <button type="button" class="view-btn"
-              data-viewer-title="擦拭置物櫃"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1763683410/%E6%93%A6%E6%8B%AD%E7%BD%AE%E7%89%A9%E6%AB%83_tbu7cu.jpg">
-              查看
-           </button>
-        </p>
-
-          <div class="tag">【微波爐使用規定】</div>
-          <p class="note">微波食物如無蓋子，需用濕衛生紙覆蓋，避免濺射。</p>
-          <p class="note">為延長微波爐壽命，使用完必須是歸 0 狀態，才打開，切勿直接打開。
-            <button type="button" class="view-btn"
-              data-viewer-title="微波區說明"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1761099043/%E5%BE%AE%E6%B3%A2%E5%8D%80%E6%95%B4%E7%90%86_hhy0er.jpg,">
-              微波區說明
-            </button>
-          </p>
-
-          <div class="tag">【冰箱使用規定】</div>
-          <p class="note">需在物品上貼標籤註明"姓名+當天日期"，存放規定請詳閱冰箱上貼的公告。</p>
-          <p class="note">不寫日期或名字看不懂的直接丟棄，也不需po群組，除非同仁告知協助，否則不可更改，<span style="color:#c93f3f;">違者清理冰箱7天</span>。</p>
-
-          <div class="tag">【制服送洗】</div>
-          <p class="note">包月金額為 300 元／月，包月洗衣為襯衫、長褲及背心（每月 1 件／次）。</p>
-          <p class="note">本單位於<span style="color:#c93f3f;">每週一、三、五 11:00</span> 左右收送（請提早將送洗衣物投入）。</p>
+          <!-- 內容由 rule-data.js 結構化資料動態渲染 -->
+          <div id="ruleContent"></div>
         </div>
       </div>
     </div>
@@ -1211,83 +2144,104 @@
           <hr class="hr" />
           <div class="section-title">注意事項</div>
 
-          <div class="tag green">【蛋類】</div>
-          <p class="note"><span style="color:#c93f3f;">鴨蛋、鵝蛋、煮過的皮蛋</span>請旅客下去櫃台詢問，如是雞蛋自行判定，生鮮或半熟蛋類不可攜帶。</p>
-          <div role="region" aria-label="禽鳥蛋 範例圖片" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E7%9A%AE%E8%9B%8B_x2e6f2.jpg" alt="蛋範例1">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E9%B9%B9%E8%9B%8B_kmcorb.jpg" alt="蛋範例2">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E6%BA%8F%E5%BF%83%E8%9B%8B_i3fz4f.jpg" alt="蛋範例3">
+          <div class="item-block">
+            <div class="tag green">【蛋類】</div>
+            <p class="note"><span style="color:#c93f3f;">鴨蛋、鵝蛋、煮過的皮蛋</span>請旅客下去櫃台詢問，如是雞蛋自行判定，生鮮或半熟蛋類不可攜帶。</p>
+            <div role="region" aria-label="禽鳥蛋 範例圖片" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E7%9A%AE%E8%9B%8B_x2e6f2.jpg" alt="蛋範例1">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E9%B9%B9%E8%9B%8B_kmcorb.jpg" alt="蛋範例2">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758762847/%E6%BA%8F%E5%BF%83%E8%9B%8B_i3fz4f.jpg" alt="蛋範例3">
+            </div>
           </div>
 
-          <div class="tag green">【牛奶】</div>
-          <p class="note">保久乳、調味乳通常可以常溫保存 6 個月以上，可以攜帶。</p>
-          <p class="note">鮮奶/牛奶通常需要全程冷藏保存，只有經過 UHT 超高溫瞬間殺菌（120-130 度／2-5 秒）才可以攜帶入境。</p>
-          <div role="region" aria-label="牛奶 範例圖片" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758763829/UHT%E8%B6%85%E9%AB%98%E6%BA%AB%E6%BB%85%E8%8F%8C_segikl.jpg" alt="牛奶範例1">
+          <div class="item-block">
+            <div class="tag green">【牛奶】</div>
+            <p class="note">保久乳、調味乳通常可以常溫保存 6 個月以上，可以攜帶。</p>
+            <p class="note">鮮奶/牛奶通常需要全程冷藏保存，只有經過 UHT 超高溫瞬間殺菌（120-130 度／2-5 秒）才可以攜帶入境。</p>
+            <div role="region" aria-label="牛奶 範例圖片" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758763829/UHT%E8%B6%85%E9%AB%98%E6%BA%AB%E6%BB%85%E8%8F%8C_segikl.jpg" alt="牛奶範例1">
+            </div>
           </div>
 
-          <div class="tag green">【蓮子】</div>
-          <p class="note">蓮子<span style="color:#c93f3f;">去皮或去芯只要滿足其中一項即可攜帶入境</span>；若為帶皮帶芯的蓮子須請旅客拋棄。</p>
-          <div role="region" aria-label="蓮子 範例圖片" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1765677465/%E8%93%AE%E5%AD%90_vy34jr.jpg" alt="蓮子範例1">
+          <div class="item-block">
+            <div class="tag green">【蓮子】</div>
+            <p class="note">蓮子<span style="color:#c93f3f;">去皮或去芯只要滿足其中一項即可攜帶入境</span>；若為帶皮帶芯的蓮子須請旅客拋棄。</p>
+            <div role="region" aria-label="蓮子 範例圖片" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1765677465/%E8%93%AE%E5%AD%90_vy34jr.jpg" alt="蓮子範例1">
+            </div>
           </div>
 
-          <div class="tag green">【堅果/松果】</div>
-          <p class="note">堅果類（如花生、核桃、芝麻等等）向旅客口頭確認即可，要手指指一下詢問物，向監視器表示我們有確實宣導，跟旅客說生的不能攜帶，但熟的可以。</p>
-          <p class="note">松果全過（除非看的出來有明顯沙土，可請旅客至櫃台詢問；太誇張的建議拋棄）。</p>
-
-
-          <div class="tag green">【穀物】</div>
-          <p class="note">小米可以攜帶入境，其餘穀物類若已經過烹飪或任何加工處理，屬於即食的都可以攜帶入境。</p>
-          <p class="note">白米、黎麥、蕎麥等等，需要烹飪後才能食用的穀物，需請旅客至檢疫櫃檯確認。</p>
-          <div role="region" aria-label="堅果與松果 範例圖片" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E7%99%BD%E7%B1%B3_j9b6vu.jpg" alt="堅果松果範例1">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E8%95%8E%E9%BA%A5_jbghja.jpg" alt="堅果松果範例2">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E9%BB%8E%E9%BA%A5_n7t6tb.jpg" alt="堅果松果範例3">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E9%AB%98%E7%B2%B1_rhylsy.jpg" alt="堅果松果範例4">
+          <div class="item-block">
+            <div class="tag green">【堅果/松果】</div>
+            <p class="note">堅果類（如花生、核桃、芝麻等等）向旅客口頭確認即可，要手指指一下詢問物，向監視器表示我們有確實宣導，跟旅客說生的不能攜帶，但熟的可以。</p>
+            <p class="note">松果全過（除非看的出來有明顯沙土，可請旅客至櫃台詢問；太誇張的建議拋棄）。</p>
           </div>
 
-          <div class="tag green">【水果蛋糕/大福】</div>
-          <p class="note">只要肉眼看得見有生鮮的植物產品就是不行，如果只有一點點，可以請旅客現場吃掉；如量多建議旅客拋棄。</p>
-
-          <div class="tag green">【乾燥果實】</div>
-          <p class="note">草果、羅望子、乾辣椒、龍眼乾...等果乾類，只要它是果實類「夠乾燥」就可以，就算裡面有籽也沒關係。</p>
-
-          <div class="tag green">【乾燥葉子】</div>
-          <p class="note">新鮮的葉菜通常色澤鮮艷有韌性，不能攜帶；完全乾燥的葉子一般一捏就碎，可以攜帶。</p>
-          <p class="note">如旅客攜帶的葉子雖然顏色不鮮豔，但軟軟的還是帶有一點水分，一樣不能攜帶入境。</p>
-          <div role="region" aria-label="堅果與松果 範例圖片" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1759192515/%E5%AE%8C%E5%85%A8%E4%B9%BE%E7%87%A5%E8%88%87%E5%8D%8A%E4%B9%BE%E7%87%A5_fey4ee.jpg" alt="乾燥葉子範例1">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1762393388/%E9%8A%80%E6%9D%8F%E8%91%89_lglmvz.jpg" alt="乾燥葉子範例2">
+          <div class="item-block">
+            <div class="tag green">【穀物】</div>
+            <p class="note">小米可以攜帶入境，其餘穀物類若已經過烹飪或任何加工處理，屬於即食的都可以攜帶入境。</p>
+            <p class="note">白米、黎麥、蕎麥等等，需要烹飪後才能食用的穀物，需請旅客至檢疫櫃檯確認。</p>
+            <div role="region" aria-label="堅果與松果 範例圖片" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E7%99%BD%E7%B1%B3_j9b6vu.jpg" alt="堅果松果範例1">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E8%95%8E%E9%BA%A5_jbghja.jpg" alt="堅果松果範例2">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E9%BB%8E%E9%BA%A5_n7t6tb.jpg" alt="堅果松果範例3">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758765698/%E9%AB%98%E7%B2%B1_rhylsy.jpg" alt="堅果松果範例4">
+            </div>
           </div>
 
-          <div class="tag green">【罐頭及加工食品】</div>
-          <p class="note">速食麵、粥、米粉、粉條類商品，如為明顯可見肉塊（如雞爪、半熟蛋、火腿腸...等檢疫物），就請旅客拆開包裝主動棄置檢疫物，只需要丟掉不能帶的東西就好！！！</p>
-          <p class="note">一般常見傳統罐頭包裝，如馬口鐵、玻璃罐等，包裝應完全密閉，經商業滅菌且可於常溫保存。若非典型罐頭商品，如真空包、滅菌袋、軟袋...等，外包裝有註明【罐頭】，即可判定為罐頭。</p>
+          <div class="item-block">
+            <div class="tag green">【水果蛋糕/大福】</div>
+            <p class="note">只要肉眼看得見有生鮮的植物產品就是不行，如果只有一點點，可以請旅客現場吃掉；如量多建議旅客拋棄。</p>
+          </div>
 
-          <div class="tag green">【飛機餐】</div>
-          <p class="note">HX有發現新的飛機餐，外觀跟維也納餐包差不多，內餡是叉燒。</P>
-          <div role="region" aria-label="飛機餐" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1766103044/HX%E5%8F%89%E7%87%92%E5%8C%85_fbqcsh.jpg" alt="飛機餐範例1">
+          <div class="item-block">
+            <div class="tag green">【乾燥果實】</div>
+            <p class="note">草果、羅望子、乾辣椒、龍眼乾...等果乾類，只要它是果實類「夠乾燥」就可以，就算裡面有籽也沒關係。</p>
+          </div>
+
+          <div class="item-block">
+            <div class="tag green">【乾燥葉子】</div>
+            <p class="note">新鮮的葉菜通常色澤鮮艷有韌性，不能攜帶；完全乾燥的葉子一般一捏就碎，可以攜帶。</p>
+            <p class="note">如旅客攜帶的葉子雖然顏色不鮮豔，但軟軟的還是帶有一點水分，一樣不能攜帶入境。</p>
+            <div role="region" aria-label="堅果與松果 範例圖片" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1759192515/%E5%AE%8C%E5%85%A8%E4%B9%BE%E7%87%A5%E8%88%87%E5%8D%8A%E4%B9%BE%E7%87%A5_fey4ee.jpg" alt="乾燥葉子範例1">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1762393388/%E9%8A%80%E6%9D%8F%E8%91%89_lglmvz.jpg" alt="乾燥葉子範例2">
+            </div>
+          </div>
+
+          <div class="item-block">
+            <div class="tag green">【罐頭及加工食品】</div>
+            <p class="note">速食麵、粥、米粉、粉條類商品，如為明顯可見肉塊（如雞爪、半熟蛋、火腿腸...等檢疫物），就請旅客拆開包裝主動棄置檢疫物，只需要丟掉不能帶的東西就好！！！</p>
+            <p class="note">一般常見傳統罐頭包裝，如馬口鐵、玻璃罐等，包裝應完全密閉，經商業滅菌且可於常溫保存。若非典型罐頭商品，如真空包、滅菌袋、軟袋...等，外包裝有註明【罐頭】，即可判定為罐頭。</p>
+          </div>
+
+          <div class="item-block">
+            <div class="tag green">【飛機餐】</div>
+            <p class="note">HX有發現新的飛機餐，外觀跟維也納餐包差不多，內餡是叉燒。</p>
+            <div role="region" aria-label="飛機餐" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1766103044/HX%E5%8F%89%E7%87%92%E5%8C%85_fbqcsh.jpg" alt="飛機餐範例1">
+            </div>
           </div>
           
-          <div class="tag green">【特殊狀況食物】</div>
-          <p class="note">如果遇到鵝肝醬請旅客至六號櫃台詢問，先不要扣下來。</p>
-          <p class="note">泰國的露楚是由綠豆沙做成水果形狀的甜品，可以攜帶。但請注意上面是否插有新鮮葉子，新鮮葉子需拔掉並丟棄。</p>
-          <p class="note">燕窩須注意是否帶有<span style="color:#c93f3f;">羽毛或血液</span>，若非完全乾淨的燕窩，禁止攜帶入境。</p>
-          <p class="note">雞內金是指雞胗（砂囊）內壁的乾燥薄膜，常見於中藥材或食品中。若只是加在食品成分裡，並非整塊肉眼可見的雞內金可攜帶入境。</p>
-          <p class="note">牛糞餅（又稱牛糞乾、牛糞塊）屬於動物來源產品，禁止攜帶入境。</p>
-          <p class="note">若「桃酥」成分含肉粉鬆，請旅客至櫃檯詢問，實體多半看不到明顯肉鬆，有機會放行。</p>
-          <p class="note">寵物凍乾與肉乾同理，不可攜帶入境。</p>
-          <p class="note">米紙含有肉鬆成分，務必特別注意。</p>
-          <div role="region" aria-label="特殊狀況食物" class="img-scroll">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E9%B5%9D%E8%82%9D%E9%86%AC_ypvdhd.jpg" alt="特殊狀況食物1">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769066/%E9%9C%B2%E8%99%95_houzvc.jpg" alt="特殊狀況食物2">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E7%87%95%E7%AA%A9_gvgste.jpg" alt="特殊狀況食物3">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769066/%E9%9B%9E%E5%85%A7%E9%87%91_eexfhi.jpg" alt="特殊狀況食物4">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E7%89%9B%E7%B3%9E%E9%A4%85_hdcmlg.jpg" alt="特殊狀況食物5">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E6%A1%83%E9%85%A5_cbykrv.jpg" alt="特殊狀況食物6">
-            <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1763257028/%E7%B1%B3%E7%B4%99_pgj4rn.jpg" alt="特殊狀況食物6">
+          <div class="item-block">
+            <div class="tag green">【特殊狀況食物】</div>
+            <p class="note">如果遇到鵝肝醬請旅客至六號櫃台詢問，先不要扣下來。</p>
+            <p class="note">泰國的露楚是由綠豆沙做成水果形狀的甜品，可以攜帶。但請注意上面是否插有新鮮葉子，新鮮葉子需拔掉並丟棄。</p>
+            <p class="note">燕窩須注意是否帶有<span style="color:#c93f3f;">羽毛或血液</span>，若非完全乾淨的燕窩，禁止攜帶入境。</p>
+            <p class="note">雞內金是指雞胗（砂囊）內壁的乾燥薄膜，常見於中藥材或食品中。若只是加在食品成分裡，並非整塊肉眼可見的雞內金可攜帶入境。</p>
+            <p class="note">牛糞餅（又稱牛糞乾、牛糞塊）屬於動物來源產品，禁止攜帶入境。</p>
+            <p class="note">若「桃酥」成分含肉粉鬆，請旅客至櫃檯詢問，實體多半看不到明顯肉鬆，有機會放行。</p>
+            <p class="note">寵物凍乾與肉乾同理，不可攜帶入境。</p>
+            <p class="note">米紙含有肉鬆成分，務必特別注意。</p>
+            <div role="region" aria-label="特殊狀況食物" class="img-scroll">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E9%B5%9D%E8%82%9D%E9%86%AC_ypvdhd.jpg" alt="特殊狀況食物1">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769066/%E9%9C%B2%E8%99%95_houzvc.jpg" alt="特殊狀況食物2">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E7%87%95%E7%AA%A9_gvgste.jpg" alt="特殊狀況食物3">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769066/%E9%9B%9E%E5%85%A7%E9%87%91_eexfhi.jpg" alt="特殊狀況食物4">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E7%89%9B%E7%B3%9E%E9%A4%85_hdcmlg.jpg" alt="特殊狀況食物5">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1758769067/%E6%A1%83%E9%85%A5_cbykrv.jpg" alt="特殊狀況食物6">
+              <img src="https://res.cloudinary.com/dcexvv7co/image/upload/v1763257028/%E7%B1%B3%E7%B4%99_pgj4rn.jpg" alt="特殊狀況食物6">
+            </div>
           </div>
  
         </div>
@@ -1302,183 +2256,246 @@
           <button class="modal-close" data-close="modal-link">X</button>
         </div>
         <div class="modal-body">
-          <div class="section-title">相關連結</div>
-          <p class="note"><a href="https://www.youtube.com/watch?v=NLZt2fc13gM" target="_blank" rel="noopener">前導作業影片示範</a></p>
-          <p class="note"><a href="https://docs.google.com/forms/d/e/1FAIpQLSewahYZY_LtTjzEF3FIJTER5rpwNNJA-NIi-Z4C0jL6Aw67Kw/closedform?pli=1" target="_blank" rel="noopener">T2日緊急連絡人資料填寫</a></p>
+          <section class="link-section">
+            <div class="link-section-head">
+              <div class="link-section-title-wrap">
+                <span class="link-section-bar" aria-hidden="true"></span>
+                <div class="link-section-title">相關連結</div>
+              </div>
+              <span class="link-section-count">2 項</span>
+            </div>
+            <div class="link-list">
+              <a class="link-item" href="https://www.youtube.com/watch?v=NLZt2fc13gM" target="_blank" rel="noopener noreferrer">
+                <span class="link-pill">影片</span>
+                <span class="link-text">前導作業影片示範</span>
+                <span class="link-ext" aria-hidden="true">↗</span>
+              </a>
+              <a class="link-item" href="https://docs.google.com/forms/d/e/1FAIpQLSewahYZY_LtTjzEF3FIJTER5rpwNNJA-NIi-Z4C0jL6Aw67Kw/closedform?pli=1" target="_blank" rel="noopener noreferrer">
+                <span class="link-pill">表單</span>
+                <span class="link-text">T2日緊急連絡人資料填寫</span>
+                <span class="link-ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
 
-          <hr class="hr" />
-          <div class="section-title">語言學習</div>
-          <p class="note"><a href="https://www.youtube.com/watch?v=_QT9WavEdJ0&feature=youtu.be" target="_blank" rel="noopener">英語 檢疫常用句與單字</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=zetV0h91fWw" target="_blank" rel="noopener">英語 方向指引 檢疫與入境規範</a></p>
-          <p class="note"><a href="https://youtu.be/AcfJ2C2_uLg" target="_blank" rel="noopener">英語 入境與檢疫常用語</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=R0BsrVctClM&feature=youtu.be" target="_blank" rel="noopener">日語 檢疫常用句與單字</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=cDuwYS335xo" target="_blank" rel="noopener">日語 入境與檢疫常用語</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=JLo0Ztq44D0" target="_blank" rel="noopener">韓語 檢疫常用句與單字</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=vhGPw-1Ot2o" target="_blank" rel="noopener">越語 檢疫常用句與單字</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=sJgVxPrJPB4" target="_blank" rel="noopener">泰語 檢疫常用句與單字</a></p>
-          <p class="note"><a href="https://www.youtube.com/watch?v=HhtYZRM2PXQ" target="_blank" rel="noopener">粵語 檢疫常用句與單字</a></p>
-          <p class="note">其他後續再補充....</p>
+          <section class="link-section">
+            <div class="link-section-head">
+              <div class="link-section-title-wrap">
+                <span class="link-section-bar lang" aria-hidden="true"></span>
+                <div class="link-section-title">語言學習</div>
+              </div>
+              <span class="link-section-count">6 種語言</span>
+            </div>
+
+            <div class="lang-group">
+              <div class="lang-group-head">
+                <span class="lang-group-title">英語</span>
+                <span class="lang-group-sub">3 部教學</span>
+              </div>
+              <div class="link-list">
+                <a class="link-item" href="https://www.youtube.com/watch?v=_QT9WavEdJ0&feature=youtu.be" target="_blank" rel="noopener noreferrer">
+                  <span class="link-text"><span class="sr-only">英語 </span>檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://www.youtube.com/watch?v=zetV0h91fWw" target="_blank" rel="noopener noreferrer">
+                  <span class="link-text"><span class="sr-only">英語 </span>方向指引・檢疫與入境規範</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://youtu.be/AcfJ2C2_uLg" target="_blank" rel="noopener noreferrer">
+                  <span class="link-text"><span class="sr-only">英語 </span>入境與檢疫常用語</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lang-group">
+              <div class="lang-group-head">
+                <span class="lang-group-title">日語</span>
+                <span class="lang-group-sub">2 部教學</span>
+              </div>
+              <div class="link-list">
+                <a class="link-item" href="https://www.youtube.com/watch?v=R0BsrVctClM&feature=youtu.be" target="_blank" rel="noopener noreferrer">
+                  <span class="link-text"><span class="sr-only">日語 </span>檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://www.youtube.com/watch?v=cDuwYS335xo" target="_blank" rel="noopener noreferrer">
+                  <span class="link-text"><span class="sr-only">日語 </span>入境與檢疫常用語</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lang-group">
+              <div class="lang-group-head">
+                <span class="lang-group-title">韓語・東南亞與粵語</span>
+                <span class="lang-group-sub">4 部教學</span>
+              </div>
+              <div class="link-list">
+                <a class="link-item" href="https://www.youtube.com/watch?v=JLo0Ztq44D0" target="_blank" rel="noopener noreferrer">
+                  <span class="link-pill lang">韓語</span>
+                  <span class="link-text">檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://www.youtube.com/watch?v=vhGPw-1Ot2o" target="_blank" rel="noopener noreferrer">
+                  <span class="link-pill lang">越語</span>
+                  <span class="link-text">檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://www.youtube.com/watch?v=sJgVxPrJPB4" target="_blank" rel="noopener noreferrer">
+                  <span class="link-pill lang">泰語</span>
+                  <span class="link-text">檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="link-item" href="https://www.youtube.com/watch?v=HhtYZRM2PXQ" target="_blank" rel="noopener noreferrer">
+                  <span class="link-pill lang">粵語</span>
+                  <span class="link-text">檢疫常用句與單字</span>
+                  <span class="link-ext" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="link-footer-note">更多語言與教學資源陸續補充中</p>
+          </section>
         </div>
       </div>
     </div>
 
-<!-- ====== 分流 / 前導 / 複查 / X光 Modal（占位，內文待補） ====== -->
+    <!-- ====== 教程 Modal（專屬獨立結構） ====== -->
     <div id="modal-tutorial" class="modal-overlay" aria-hidden="true">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
-        <div class="modal-header"><span id="tutorialTitle">教程</span><button class="modal-close" data-close="modal-tutorial">X</button></div>
-        <div class="modal-body">
-          <div class="section-title">步驟與流程</div>
-          <p class="note">這裡放各項目的教程，包含流程說明、注意事項與參考圖片。</p>
-
-
-
-      <div class="tutorial-grid">
-        <div class="tutorial-card">
-          <div class="tag">【UG 出勤異常補簽】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="UG 出勤異常補簽步驟"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD01_l46ien.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD02_dnutx8.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD03_mcpnd1.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD04_odvstp.jpg,">
-              查看
-            </button>
-          </p>
+      <div class="modal tutorial-dialog" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+        <div class="modal-header tutorial-header">
+          <span id="tutorialTitle">教程</span>
+          <button class="modal-close" data-close="modal-tutorial">X</button>
         </div>
+        <div class="modal-body tutorial-body">
+          <div class="tutorial-intro">
+            <div class="tutorial-intro-title">步驟與流程</div>
+            <p class="tutorial-intro-desc">這裡放各項目的教程，包含流程說明、注意事項與參考圖片。</p>
+          </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【分流識別卡統計表】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="識別卡統計表"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1762394269/%E8%AD%98%E5%88%A5%E5%8D%A1%E7%B5%B1%E8%A8%88%E8%A1%A8_zbh7d1.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+          <div class="tutorial-grid">
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【UG 出勤異常補簽】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="UG 出勤異常補簽步驟"
+                data-viewer-images="
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD01_l46ien.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD02_dnutx8.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD03_mcpnd1.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1767836551/UG_%E5%87%BA%E5%8B%A4%E7%95%B0%E5%B8%B8%E8%A3%9C%E7%B0%BD04_odvstp.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【UG 教育訓練】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="UG 教育訓練"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B401_chovgw.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B402_kkbzeb.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B403_wzss4g.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B404_nuc9ij.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B405_ueqyku.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B406_gf4sag.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B407_vght7y.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B408_ehesbp.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B409_ad9wcn.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【分流識別卡統計表】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="識別卡統計表"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1762394269/%E8%AD%98%E5%88%A5%E5%8D%A1%E7%B5%B1%E8%A8%88%E8%A1%A8_zbh7d1.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【勤教位置圖】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="勤教位置圖"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760146600/%E4%B8%8A%E4%B8%8B%E7%8F%AD%E5%8B%A4%E6%95%99%E4%BD%8D%E7%BD%AE%E5%9C%96_kd0mvg.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【UG 教育訓練】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="UG 教育訓練"
+                data-viewer-images="
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B401_chovgw.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B402_kkbzeb.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B403_wzss4g.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B404_nuc9ij.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B405_ueqyku.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B406_gf4sag.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063602/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B407_vght7y.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B408_ehesbp.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760063603/UG%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B409_ad9wcn.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【離職申請書範例】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="離職申請書範例"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143439/%E9%9B%A2%E8%81%B7%E7%94%B3%E8%AB%8B%E6%9B%B8%E7%AF%84%E4%BE%8B_fbcsey.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【勤教位置圖】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="勤教位置圖"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760146600/%E4%B8%8A%E4%B8%8B%E7%8F%AD%E5%8B%A4%E6%95%99%E4%BD%8D%E7%BD%AE%E5%9C%96_kd0mvg.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【請假單範例】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="請假單範例"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1761118890/%E8%AB%8B%E5%81%87%E5%96%AE%E7%AF%84%E4%BE%8B_ii4pes.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【離職申請書範例】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="離職申請書範例"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143439/%E9%9B%A2%E8%81%B7%E7%94%B3%E8%AB%8B%E6%9B%B8%E7%AF%84%E4%BE%8B_fbcsey.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【時數表範例】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="時數表範例"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143438/%E6%99%82%E6%95%B8%E8%A1%A8%E7%AF%84%E4%BE%8B_hyvp5y.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【請假單範例】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="請假單範例"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1761118890/%E8%AB%8B%E5%81%87%E5%96%AE%E7%AF%84%E4%BE%8B_ii4pes.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【系統放置手機主頁面方法】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="系統放置手機主頁面方法"
-              data-viewer-title="加入手機主畫面教學"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F1_ghthx3.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F2_yrsnry.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F3_zl1kow.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278675/%E6%AD%A5%E9%A9%9F4_td6myo.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278675/%E6%AD%A5%E9%A9%9F5_glsm1u.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F6_vuztad.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F7_atdflp.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【時數表範例】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="時數表範例"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143438/%E6%99%82%E6%95%B8%E8%A1%A8%E7%AF%84%E4%BE%8B_hyvp5y.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【清運紀錄表範例】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="清運紀錄表範例"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760143437/%E6%B8%85%E9%81%8B%E7%B4%80%E9%8C%84%E8%A1%A8%E7%AF%84%E4%BE%8B01_vbxopt.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760143438/%E6%B8%85%E9%81%8B%E7%B4%80%E9%8C%84%E8%A1%A8%E7%AF%84%E4%BE%8B02_sjoxyk.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【系統放置手機主頁面方法】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="系統放置手機主頁面方法"
+                data-viewer-images="
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F1_ghthx3.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F2_yrsnry.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F3_zl1kow.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278675/%E6%AD%A5%E9%A9%9F4_td6myo.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278675/%E6%AD%A5%E9%A9%9F5_glsm1u.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F6_vuztad.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1759278674/%E6%AD%A5%E9%A9%9F7_atdflp.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【薪資證明書範例】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="薪資證明書範例"
-              data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143437/%E8%96%AA%E8%B3%87%E8%AD%89%E6%98%8E%E6%9B%B8%E7%AF%84%E4%BE%8B_j9lu8f.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【清運紀錄表範例】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="清運紀錄表範例"
+                data-viewer-images="
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760143437/%E6%B8%85%E9%81%8B%E7%B4%80%E9%8C%84%E8%A1%A8%E7%AF%84%E4%BE%8B01_vbxopt.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760143438/%E6%B8%85%E9%81%8B%E7%B4%80%E9%8C%84%E8%A1%A8%E7%AF%84%E4%BE%8B02_sjoxyk.jpg,">
+                查看
+              </button>
+            </div>
 
-        <div class="tutorial-card">
-          <div class="tag">【各哨正常時間表】</div>
-          <p class="note">
-            <button type="button" class="view-btn"
-              data-viewer-title="各哨正常時間表"
-              data-viewer-images="
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1761873277/%E5%90%84%E5%93%A8%E6%AD%A3%E5%B8%B8%E6%99%82%E9%96%93%E8%A1%A8_dtikua.jpg,
-              https://res.cloudinary.com/dcexvv7co/image/upload/v1760062227/%E5%90%84%E5%93%A8%E6%AD%A3%E5%B8%B8%E6%99%82%E9%96%93%E8%A1%A801_nw5z9h.jpg,">
-              查看
-            </button>
-          </p>
-        </div>
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【薪資證明書範例】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="薪資證明書範例"
+                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1760143437/%E8%96%AA%E8%B3%87%E8%AD%89%E6%98%8E%E6%9B%B8%E7%AF%84%E4%BE%8B_j9lu8f.jpg,">
+                查看
+              </button>
+            </div>
 
+            <div class="tutorial-card">
+              <div class="tutorial-card-title">【各哨正常時間表】</div>
+              <button type="button" class="view-btn tutorial-view-btn"
+                data-viewer-title="各哨正常時間表"
+                data-viewer-images="
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1761873277/%E5%90%84%E5%93%A8%E6%AD%A3%E5%B8%B8%E6%99%82%E9%96%93%E8%A1%A8_dtikua.jpg,
+                https://res.cloudinary.com/dcexvv7co/image/upload/v1760062227/%E5%90%84%E5%93%A8%E6%AD%A3%E5%B8%B8%E6%99%82%E9%96%93%E8%A1%A801_nw5z9h.jpg,">
+                查看
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1491,448 +2508,16 @@
           <span id="postTitle">崗位</span>
           <button class="modal-close" data-close="modal-post">X</button>
         </div>
+        <div class="post-tabs" role="tablist">
+          <button class="post-tab-btn active" data-post-tab="flow" role="tab" aria-selected="true">分流</button>
+          <button class="post-tab-btn" data-post-tab="guide" role="tab" aria-selected="false">前導</button>
+          <button class="post-tab-btn" data-post-tab="review" role="tab" aria-selected="false">複查</button>
+        </div>
         <div class="modal-body">
-          <div class="post-tabs" role="tablist">
-            <button class="post-tab-btn active" data-post-tab="flow" role="tab" aria-selected="true">分流</button>
-            <button class="post-tab-btn" data-post-tab="guide" role="tab" aria-selected="false">前導</button>
-            <button class="post-tab-btn" data-post-tab="review" role="tab" aria-selected="false">複查</button>
-          </div>
-
-          <div id="panel-flow" class="post-tab-panel active" data-post-panel="flow" role="tabpanel">
-          <div class="duty-card duty-card-prototype">
-            <div class="duty-card-header">
-              <span class="duty-card-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#59639a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                  <path d="M9 12h6"></path>
-                  <path d="M9 16h6"></path>
-                </svg>
-              </span>
-              <div class="section-title">勤務須知</div>
-            </div>
-            <div class="duty-card-body">
-              <p class="note"><span style="color:#c93f3f;">分流旁邊的紅龍一律關起來</span>，避免有人從後面直接通過。</p>
-              <p class="note"><span style="color:#c93f3f;">忘記關紅龍者</span>，請同仁務必多加注意。</p>
-              <p class="note"><span style="color:#c93f3f;">不管是未持卡或散客，都改回走中間走道，由2線優先接旅客。</span></p>
-              <p class="note">如果同時超過一組以上，1線再一起協助消化；如果剛關線，2線還未回到定位，中間有旅客時，請1線先協助處理。</p>
-              <p class="note">如有員工從分流通過且證件被遮住，<span style="color:#c93f3f;">務必落實確認工作證</span>。</p>
-              <p class="note">如現場發生旅客爭執，配戴密錄器的人員記得主動靠近旅客附近，<span style="color:#c93f3f;">協助蒐集現場證據</span>，不要站著發呆。</p>
-              <p class="note">分流的主要用意在於將手檢旅客平均分到線內、解決旅客的疑難雜症、區分手檢/轉機/收卡旅客，並引導旅客前往正確位置、隨時注意突發狀況第一時間回報給線上或主管、提醒旅客提前拋棄檢疫物、視現場情況引導工作人員/機組人員。</p>
-            </div>
-          </div>
-
-          <div class="duty-card">
-            <p class="note">1.引導旅客時，務必將旅客平均分散；收卡時，一個一個收，避免漏收卡片。</p>
-            <p class="note">2.務必熟知當下要接的班機，遇到一航迷路的旅客給予正確引導。</p>
-            <p class="note">3.航空公司換卡時，請親自點交，一箱換一箱，沒有蓋子換沒有蓋子；如果正在忙就請他們待會再來領卡。</p>
-            <p class="note">4.如遇到須開中間道的情況，一律先用無線電告知同仁後再拉紅龍；除了電動車及收卡的旅客，中間道一律等前一組離開或站定位再放下一組。</p>
-            <p class="note">5.推嬰兒車的旅客請他們走1、2線，雙人嬰兒車走中間。</p>
-            <p class="note">6.行李推車請走3線；如果丟在我們的工作區，請旅客把車推走，不需要特地攔下。</p>
-            <p class="note">7.旅客人潮超過規定的距離，要打開等待10分鐘的廣播。4線全開，排隊超過兩邊免稅店，視狀況分流們立刻通報檢疫櫃檯告知：啟動666，於分流拒檢欄註明撥打時間，屆時防檢櫃檯會請助理上來協助。</p>
-            <p class="note">8.如非疫區國家的旅客未持卡，需要走中間進入手檢區。但旅客持卡不走綠線想走紅線，一樣要手檢。若3線旅客排隊已明顯超過宣導語大聲公，碰到收卡的旅客沒卡可確認機票放行；其餘請良性勸導麻煩旅客走手檢區並提醒下次記得拿卡。</p>
-            <p class="note">9.如轉機旅客沒有要先入境，請將旅客引導至最近的轉機安檢。</p>
-            <p class="note">10.分流2屬於機動，如不須到分流區引導旅客，則在線上支援各線複查。</p>
-            <p class="note">11.上哨時間更新，分流2需要支援呼叫分流3，協助引導旅客及看機票。注意分流2、3千萬不要定點站立。
-              <button type="button" class="view-btn"
-                data-viewer-title="引導旅客及看機票"
-                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E4%B8%8A%E5%93%A8%E6%99%82%E9%96%93%E6%9B%B4%E6%96%B0_bnt1a8.jpg">
-                查看
-              </button>
-            </p>
-            <p class="note">12.有收卡旅客時，請免稅店的貨車走正常走道，防止撞到旅客及破壞紅龍。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【分流手機使用】分流目前提供兩支手機</div>
-            <p class="note">分流機：背面標示C/D區<br />該手機供訊息與櫃檯聯繫、撥打電話及查閱航班使用。</p>
-            <p class="note">公務機：為提供網路給監視器，除了打電話以外的功能都不可使用。</p>
-            <p class="note">手機請與夜班確實交接。撥打電話、訊息聯絡櫃台教學及密錄器使用規範。
-              <button type="button" class="view-btn"
-                data-viewer-title="分流手機使用說明"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E6%92%A5%E6%89%93%E9%9B%BB%E8%A9%B1_sow4r0.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E8%A8%8A%E6%81%AF%E8%81%B6%E7%B5%A1%E6%9F%9C%E5%8F%B0%E6%95%99%E5%AD%B8_vhky1k.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1774761125/%E5%AF%86%E9%8C%84%E5%99%A8_buwqy5.jpg">
-                詳細說明
-             </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【機組人員】離峰-3條線／尖峰-4條線</div>
-            <p class="note">離峰時段：疫區機組需手檢，如線內旅客過多，詢問機組是否可以走2線，務必收到回覆再放。</p>
-            <p class="note">尖峰時段：<span style="color:#c93f3f;">疫區機組一律整組走中間道</span>，由1.2線一起接。</p>
-            <p class="note">遇到機組時，<span style="color:#c93f3f;">先確認各線內人數再決定如何分配</span>，不要直接就問2線。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【代號說明】</div>
-            <p class="note">兩九五=上廁所　拐拐=走中間道的旅客　八八八=貴賓</p>
-            <p class="note">所有貴賓仍依非洲豬瘟高低風險國家規定，如有高官指示特殊禮遇會事前告知。若現場遇到任何有需禮遇的貴賓一律先電話告知主管。</p>
-            <p class="note"><span style="color:#c93f3f;">對講機代號</span>。
-              <button type="button" class="view-btn"
-                data-viewer-title="代號圖表"
-                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1762302516/%E5%B0%8D%E8%AC%9B%E6%A9%9F%E5%91%BC%E5%8F%AB%E8%AA%AA%E6%98%8E_xyfdzu.jpg">
-                代號圖表
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【機場工作人員】</div>
-            <p class="note">除了帶貴賓的官員以外，機場工作人員一律走綠線或中間道；推空輪椅一律走中間道，如不聽勸，請回報給主管知道。</p>
-            <p class="note">入境並持外交部發的工作證，視同持卡旅客引導綠線。外交部工作證請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="工作證"
-                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E5%A4%96%E4%BA%A4%E9%83%A8%E5%B7%A5%E4%BD%9C%E8%AD%89_zrx3wh.jpg">
-                查看
-              </button>
-            </p>
-            <p class="note">如有員工從分流通過證件被遮住，<span style="color:#c93f3f;">麻煩落實確認工作證</span>。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【危機應對】</div>
-            <p class="note">看到有旅客受傷就立馬通報<span style="color:#c93f3f;">61999</span>，第一個發現旅客受傷的人，請立馬上前關心詢問是否需要協助。</p>
-            <p class="note">只要有旅客拒檢，<span style="color:#c93f3f;">由分流1跟監旅客至海關</span>，請分流們互相協助。</p>
-            <p class="note">碰到救護車要通過時，<span style="color:#c93f3f;">去程通常會鳴笛</span>，可優先通過；沒有則視為一般車輛，流程也比照一般車輛執行。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【換哨下哨交接】</div>
-            <p class="note">換哨下哨務必交接卡片及密錄器。</p>
-            <p class="note">分流之間換哨時，<span style="color:#c93f3f;">務必第一時間交接密錄器、檢查手機、有異動的班機、電霸是否運作正常，並隨時整理工作環境</span>；如交接不實分流一個月。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【分流整潔】</div>
-            <p class="note">棄置桶裡的檢疫物八分滿時，使用<span style="color:#c93f3f;">透明垃圾袋</span>放在旁邊替代。</p>
-            <p class="note">分流區紅龍請遵照各區標準擺放請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="CD紅龍擺放位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1761874511/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE01_nmzpwm.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE02_ayp24a.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906139/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE03_s9gqdb.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE04_hmsbcv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966538/D%E5%8D%8013_agu7mo.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8014_j8ircd.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8015_rrencj.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8016_xfizjr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8017_qwlovv.jpg">
-                查看
-              </button>
-            </p>
-            <p class="note"><span style="color:#c93f3f;">分流旁邊的紅龍一律關起來</span>，避免有人從後面走過去。忘記關的會獲得隨機大禮包，請大家多加注意。</p>
-            <p class="note">每一哨下哨備勤室由分流噴消毒水，備勤室消毒水固定交由B哨分流補充，低位線請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="分流噴消毒水"
-                data-viewer-images="https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E6%B6%88%E6%AF%92%E6%B0%B4%E4%BD%8E%E4%BD%8D%E7%B7%9A_c0nawn.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【分流2整潔】</div>
-            <p class="note">C區後方的檢疫桶及灰色櫃子；D區後方的檢疫桶，由各哨分流2清潔。
-              <button type="button" class="view-btn"
-                data-viewer-title="灰色櫃子"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1759809221/%E5%A4%A7%E9%95%B7%E6%AB%83_mfxexh.jpg">
-                查看
-              </button>
-            </p>
-            <p class="note">D區電風扇每周一由該哨分流2清潔，C區統一X光負責。備勤室電風扇由C哨分流2清潔。<span style="color:#c93f3f;">A哨分流2</span>若有懲罰的分流2，則全數由懲罰人員負責。
-              <button type="button" class="view-btn"
-                data-viewer-title="清消區域"
-                data-viewer-images="
-                https://res.cloudinary.com/dzj7ghbf6/image/upload/v1760403699/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2_2025-10-14_085102_jym0tt.png">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【UA簽收單】</div>
-            <p class="note">每月識別卡更換顏色，只要月底最後一天或月初第一天簽收單跟卡片會放在分流，有碰到UA換卡的話，記得叫他們簽單子。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【確認公務機及電Bar】</div>
-            <p class="note">每天早上確認一下手機WiFi有沒有關閉，基地台保持開啟、手機網路保持開啟、電Bar供應有無顯示DC，如無顯示請壓DC按鈕3秒開啟。
-              <button type="button" class="view-btn"
-                data-viewer-title="電Bar操作說明"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1772242843/%E9%9B%BBBar%E6%93%8D%E4%BD%9C%E8%AA%AA%E6%98%8E_q5lyi3.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1758586720/%E4%BD%BF%E7%94%A8%E6%95%99%E5%AD%B8_bmofn3.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【分流充電項目】</div>
-            <p class="note">分流機*1、基地台*1、分流用大聲公*1、小蜜蜂*1、分流用無線電*1</p>
-            <p class="note">注：<span style="color:#1e88e5;">CD區使用電Bar充電</span>，<span style="color:#c93f3f;">如沒電請回報主管更換</span>。</p>
-          </div>
-          </div>
-
-          <div id="panel-guide" class="post-tab-panel" data-post-panel="guide" role="tabpanel" hidden>
-          <div class="duty-card">
-            <div class="section-title">勤務須知</div>
-            <p class="note"><span style="color:#c93f3f;">前導務必輕拿輕放旅客的行李</span>。若旅客包包已經平放，背帶稍微整理不要露出盆外即可。送進X光時也不要太用力，<span style="color:#c93f3f;">請善待任何公司及旅客的物品</span>。</p>
-
-            <hr class="hr" />
-            <p class="note">1.嚴守旅客的安全，一次接一位旅客，請下一位旅客至黃線(4線為最後一根圓柱)後稍等。注意旅客<span style="color:#c93f3f;">不要撞到桌角</span>，尤其是小朋友。行動不便者，可由家屬協助放行李。如旅客提不動行李，應協助旅客搬行李。</p>
-            <p class="note">2.有任何情況(如已收卡、骨灰、包包未過X光、包內有食物等)請告知X光；如X光回報任何事項，<span style="color:#c93f3f;">請答覆讓雙方都知道</span>。</p>
-            <p class="note">3.前導碰到<span style="color:#c93f3f;">繫在皮帶上的腰包或是需要脫外套才能取下的小包</span>，一律請旅客向前，告知X光由複查手檢。</p>
-            <p class="note">4.兩位旅客的行李中間須放置空盆，避免混淆。另外，盆子須及時補充，以防倒塌。</p>
-            <p class="note">5.遇到旅客抱骨灰罈，確認文件後，告知X光「旅客手中是家人，已看過證明」，其他行李一樣過X光。</p>
-            <p class="note">6.若旅客有攜帶寵物，寵物無需過Ｘ光機，有證明請旅客<span style="color:#c93f3f;">出示證明</span>，沒有證明請旅客向前走，無論如何都要告知X光<span style="color:#c93f3f;">「旅客手上有寵物」</span>。</p>
-            <p class="note">7.務必注意旅客的行李箱會有吊牌吊飾等等，把手朝X光，不要讓旅客的吊牌吊飾碰到輸送帶；如掛繩過長，請<span style="color:#c93f3f;">事先告知X光</span>。</p>
-            <p class="note">8.遇到電動行李箱，請旅客關閉電源往前走，告知X光並由複查手檢。</p>
-            <p class="note">9.<span style="color:#c93f3f;">未持卡或是散客都走中間走道，由2線優先接旅客</span>，如果同時超過一組以上，1線再一起幫忙消化掉；如果剛關線，2線還未回到定位，中間有旅客麻煩1線先幫忙處理。</p>
-            <p class="note">10.收卡旅客爆量時加開2線收卡片，非收卡的旅客請他回去排隊。有車子來的時候，看手檢旅客走掉再停止收卡一下下。
-              <button type="button" class="view-btn"
-                data-viewer-title="收卡爆量 2線位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1774484710/%E6%94%B6%E5%8D%A1%E7%88%86%E9%87%8F_gearxf.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【袋子開口方向】</div>
-            <p class="note">如旅客行李沒有拉鍊，開口大的朝自己，開口小的朝X光，注意有沒有貴重物品，提醒X光同仁。
-              <button type="button" class="view-btn"
-                data-viewer-title="查看範例"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1759805114/%E6%93%BA%E6%94%BE_%E9%96%8B%E5%8F%A3%E8%99%95_unwnzl.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1760414381/%E6%93%BA%E6%94%BE_%E9%96%8B%E5%8F%A3%E8%99%9501_bimmxe.jpg,">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【中間道旅客】</div>
-            <p class="note">除了寰宇以外，該手檢的旅客坐電動車還是要手檢，若已開3線，<span style="color:#c93f3f;">請車子開到4線由4線手檢</span>；如已開4線，請車子開到4線<span style="color:#c93f3f;">車上成人人數*3為等待人數</span>，由4線手檢。</p>
-            <p class="note">機組走中間道，<span style="color:#c93f3f;">接完6位旅客再接機組</span>，一律由1.2線一起接。(行李順序為<span style="color:#c93f3f;">大中小</span>)</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【1線前導】</div>
-            <p class="note">只要有開線就需播放大聲公宣導。</p>
-            <p class="note"><span style="color:#c93f3f;">以2線為主並與2線前導配合</span>，互相支援(如拐拐、電動車等等)，避免旅客堵塞。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【2線前導】</div>
-            <p class="note">中間道的輪椅<span style="color:#c93f3f;">總人數*3</span>為須等待人數；如4X或主管在現場，可交由4X或主管處理。</p>
-            <p class="note">與1線前導配合，互相支援(如拐拐、電動車等等)，避免旅客堵塞。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【機場工作人員】</div>
-            <p class="note">除了帶貴賓的官員以外，機場工作人員一律走綠線或中間道；推空輪椅一律走中間道，如不聽勸，請回報給主管知道。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【危機應對】</div>
-            <p class="note">看到有旅客受傷就立馬<span style="color:#c93f3f;">通報61999</span>，第一個發現旅客受傷的人，請立馬上前關心詢問是否需要協助。</p>
-            <p class="note">只要有旅客拒檢，<span style="color:#c93f3f;">請通知X光協助</span>。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【C.D紅龍整理】</div>
-            <p class="note">C.D區紅龍擺放標準請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="CD紅龍擺放位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8001_nqvndq.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8002_jp8tj0.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966439/C%E5%8D%8003_ibgite.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8004_iph0pr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8005_qmdvgi.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8006_clfz9n.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1761874511/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE01_nmzpwm.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE02_ayp24a.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906139/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE03_s9gqdb.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE04_hmsbcv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966532/D%E5%8D%8001_tnw9iu.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966533/D%E5%8D%8002_htc9ql.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966535/D%E5%8D%8003_ztjk8l.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8004_iptkhv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8005_msfu3y.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8006_io6cuh.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8007_gyhpfr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966528/D%E5%8D%8008_uw2zvw.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8009_p4bict.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8010_nzzcbx.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8011_ifydqv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966531/D%E5%8D%8012_b2lxvt.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966538/D%E5%8D%8013_agu7mo.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8014_j8ircd.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8015_rrencj.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8016_xfizjr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8017_qwlovv.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【2線前導】</div>
-            <p class="note">手檢航班結束，<span style="color:#c93f3f;">2線前導</span>負責巡視花台整潔。</p>
-            <p class="note">CD區4線電風扇下班前由<span style="color:#c93f3f;">2線前導</span>負責歸位。
-              <button type="button" class="view-btn"
-                data-viewer-title="D區電風扇位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1773105354/D%E5%8D%804X%E9%9B%BB%E9%A2%A8%E6%89%87_%E6%93%BA%E6%94%BE%E4%BD%8D%E7%BD%AE_bzftk1.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【3線前導】</div>
-            <p class="note">早上勤教，麻煩<span style="color:#c93f3f;">A哨3線前導</span>推手推車上D區。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【換哨下哨交接】</div>
-            <p class="note">換哨／下哨時<span style="color:#c93f3f;">處理檢疫物</span>，清理垃圾至指定棄置桶。</p>
-          </div>
-          </div>
-
-          <div id="panel-review" class="post-tab-panel" data-post-panel="review" role="tabpanel" hidden>
-          <div class="duty-card">
-            <div class="section-title">勤務須知</div>
-
-            <p class="note">1.隨時注意X光是否通知需要檢查，如果需要請第一時間詢問旅客是否方便受檢；如果旅客不願意檢查，<span style="color:#c93f3f;">出示豬瘟疫區檢查公告</span>。</p>
-            <p class="note">2.接到旅客行李要檢查時，請等全部行李到齊後，再全部一起往最後一張桌子移動。旅客及協勤<span style="color:#c93f3f;">一對一檢查</span>，若非需要幫助，無關人等請離。</p>
-            <p class="note">3.不同旅客的行李之間請保持距離，避免旅客拿錯行李。</p>
-            <p class="note">4.如果X光同仁把宣導ＤＭ放在盆子的時候，請直接詢問旅客：「<span style="color:#c93f3f;">請問裡面沒有帶到含肉製品、新鮮水果嗎？</span>」如果旅客說確定沒有，那就把放在盆子的ＤＭ遞給旅客做個宣導。</p>
-            <p class="note">5.如有查獲不確定或無法判斷的東西，先詢問身邊的同事，如果現場都沒有人可以判定，請旅客把東西拿到檢疫櫃檯詢問。如旅客自願拋棄，需請旅客簽名後在檢疫物登記本上註明。</p>
-            <p class="note">6.丟檢疫物要確實<span style="color:#c93f3f;">分類跟破壞包裝</span>。</p>
-            <p class="note">7.第二、三位以後的複查請勿擋到桌子，避免複查第一位要檢查時擋住作業動線。</p>
-            <p class="note">8.一律由複二來搬盆子，請勿把盆子疊太高；請後面的人不要一直幫忙收盆子，除非看起來是來不及的狀態再動手。</p>
-            <p class="note">9.務必記住在旅客面前才能觸碰旅客的行李，檢查一位旅客就要換一次手扒雞手套，並且需在<span style="color:#c93f3f;">旅客面前更換</span>。</p>
-            <p class="note">10.如果遇到食物沒有成份<span style="color:#c93f3f;">不要剝開看</span>，跟旅客確認成分並宣導就好。</p>
-            <p class="note">11.拐拐旅客行李一律由接的人拉到最後，如果<span style="color:#c93f3f;">超過3件以上</span>再由下一位接手。每個人都有兩次的機會！！！未落實者收假一天。</p>
-            <p class="note">12.旅客有任何狀況請回報給X光(如拒檢、回頭處理檢疫物、轉機等等)。</p>
-            <p class="note">13.遇到電動車，如果旅客快檢查完或是正在收拾行李，協助旅客處理完讓旅客先走；如果才剛要打開檢查，則請旅客迴避車輛。</p>
-            <p class="note">14.自己接的旅客，空盆自己收，<span style="color:#c93f3f;">不要留給下一位複查</span>；；發現旅客行李沒拿，請當下的複查去追，下一位複查視情況遞補，不要站在後面發呆。</p>
-            <p class="note">15.哨上已提供密錄器，由每條線複二配戴，請詳讀使用規範。
-                 <button type="button" class="view-btn"
-                data-viewer-title="密錄器使用規範"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1774761125/%E5%AF%86%E9%8C%84%E5%99%A8_buwqy5.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1775443368/%E9%85%8D%E6%88%B4%E4%BD%8D%E7%BD%AE_epnmo8.jpg">
-                詳細內容
-               </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【機場工作人員】</div>
-            <p class="note">除了帶貴賓的官員以外，機場工作人員一律走綠線或中間道；推空輪椅一律走中間道，如不聽勸，請回報給主管知道。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【危機應對】</div>
-            <p class="note">看到有旅客受傷就立馬通報<span style="color:#c93f3f;">61999</span>，第一個發現旅客受傷的人，請立馬上前關心詢問是否需要協助。</p>
-            <p class="note">只要有旅客拒檢，<span style="color:#c93f3f;">由當下的複查跟監至海關</span>，請複查們互相協助。</p>
-            <p class="note">如遇到旅客主動提出申訴，請先請旅客到旁邊桌子（"消毒桶"那張桌子）填寫意見單。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【C.D紅龍整理】</div>
-            <p class="note">C.D區紅龍擺放標準請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="CD紅龍擺放位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8001_nqvndq.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8002_jp8tj0.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966439/C%E5%8D%8003_ibgite.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8004_iph0pr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8005_qmdvgi.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8006_clfz9n.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1761874511/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE01_nmzpwm.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE02_ayp24a.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906139/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE03_s9gqdb.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE04_hmsbcv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966532/D%E5%8D%8001_tnw9iu.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966533/D%E5%8D%8002_htc9ql.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966535/D%E5%8D%8003_ztjk8l.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8004_iptkhv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8005_msfu3y.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8006_io6cuh.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8007_gyhpfr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966528/D%E5%8D%8008_uw2zvw.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8009_p4bict.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8010_nzzcbx.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8011_ifydqv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966531/D%E5%8D%8012_b2lxvt.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966538/D%E5%8D%8013_agu7mo.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8014_j8ircd.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8015_rrencj.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8016_xfizjr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8017_qwlovv.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【1線複一】</div>
-            <p class="note">1-1負責擺放及回收百寶袋，如果1-1不在現場請同線的同仁幫忙注意一下。
-            <button type="button" class="view-btn"
-                data-viewer-title="CD區百寶袋回收"
-                data-viewer-images="
-               https://res.cloudinary.com/dcexvv7co/image/upload/v1775209901/D%E5%8D%80%E7%99%BE%E5%AF%B6%E8%A2%8B_oxfqqt.jpg,
-               https://res.cloudinary.com/dcexvv7co/image/upload/v1775209901/C%E5%8D%80%E7%99%BE%E5%AF%B6%E8%A2%8B_xepfcz.jpg,
-               https://res.cloudinary.com/dcexvv7co/image/upload/v1775209901/4X_%E8%B7%9F%E7%9B%A3%E6%8B%8D%E7%85%A7%E6%89%8B%E6%A9%9F_zklxje.jpg">
-                回收清單
-              </button>
-            </p>
-            <p class="note">所有分流需要使用的東西都交給分流自己充電。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【1線複二】</div>
-            <p class="note">上哨不能攜帶手機，1-2在每次上哨前記得在群組回報手機，如果主管在現場就直接跟主管報備。請勿放錯，點錯手機，違者值勤分流2。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【2線複一】</div>
-            <p class="note">2-1運送檢疫物至檢疫櫃檯，請於A.B班12:30先整理檢疫物。</p>
-            <p class="note">麻煩清運記錄表寫完，把寫完的放到最下面，最上面為新的一頁。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【2線複二】</div>
-            <p class="note">噴消毒毯的時候記得面向旅客（面向走來的入境旅客）。</p>
-            <p class="note">消毒毯時間為<span style="color:#c93f3f;">雙數30分</span>麻煩請由各哨2-2執行(如2-2不在由2-1)。</p>
-            <p class="note"><span style="color:#c93f3f;">噴消毒毯一律採霧狀噴灑</span>，有損壞請回報；靠近手檢區的消毒毯噴溼點，靠近發燒站的稍微乾點。</p>
-            <p class="note">C區噴完消毒水，務必記得簽名！！！避免罰款。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【換哨下哨交接】</div>
-            <p class="note">換哨要交接<span style="color:#c93f3f;">剪刀、膠帶</span>。</p>
-            <p class="note">換哨下哨要清空手套桶。</p>
-            <p class="note">4-2與夜班交接循環扇遙控器(<span style="color:#c93f3f;">四線後方的收納盒</span>)。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【移民署公務門】</div>
-            <p class="note">帶旅客去檢疫櫃檯，自動通關沒人就請旅客走自動通關，人數多就走公務門旁的護照查驗，只能帶一位，其他人走一般通道。</p>
-          </div>
-          </div>
+          <!-- 內容由 post-data.js 結構化資料動態渲染 -->
+          <div id="panel-flow" class="post-tab-panel active" data-post-panel="flow" role="tabpanel"></div>
+          <div id="panel-guide" class="post-tab-panel" data-post-panel="guide" role="tabpanel" hidden></div>
+          <div id="panel-review" class="post-tab-panel" data-post-panel="review" role="tabpanel" hidden></div>
         </div>
       </div>
     </div>
@@ -1941,101 +2526,8 @@
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="xrayTitle">
         <div class="modal-header"><span id="xrayTitle">X光</span><button class="modal-close" data-close="modal-xray">X</button></div>
         <div class="modal-body duty-content">
-          <div class="duty-card">
-            <div class="section-title">勤務須知</div>
-            <p class="note">X光拉行李請注意後面的狀況，不是一直送行李。是否需要檢查請迅速果斷的判斷，水瓶、行李吊牌等等不應該完全依靠前導的資訊，請增加自己的應變能力。</p>
-
-            <hr class="hr" />
-            <p class="note">1.桌上有空盆第一件事就是<span style="color:#c93f3f;">收空盆</span>，如果有空就協助搬盆。</p>
-            <p class="note">2.小心拉旅客的行李，以防刮傷旅客的行李。</p>
-            <p class="note">3.X光跟前導要互相配合，任何一方要告知任何事，例如拐拐或是包包有食物等等，<span style="color:#c93f3f;">雙方都要回應一下</span>，確認彼此有收到訊息。</p>
-            <p class="note">4.2X在沒開2線的時候屬於機動X光，<span style="color:#c93f3f;">需隨時注意分流與線上狀況</span>，及時給予協助。</p>
-            <p class="note">5.哨上已提供密錄器，<span style="color:#c93f3f;">若開3條線時，2線X不在則由3線X負責配戴密錄器</span>。
-               <button type="button" class="view-btn"
-                   data-viewer-title="密錄器使用規範"
-                   data-viewer-images="
-                   https://res.cloudinary.com/dcexvv7co/image/upload/v1774761125/%E5%AF%86%E9%8C%84%E5%99%A8_buwqy5.jpg,
-                   https://res.cloudinary.com/dcexvv7co/image/upload/v1775443368/%E9%85%8D%E6%88%B4%E4%BD%8D%E7%BD%AE_epnmo8.jpg">
-                詳細內容
-               </button>
-            </p>
-            <p class="note">6.分流除了正常需要分流2的狀況（如手檢非手檢同時出現），其餘時候如分流1提出需要支援，<span style="color:#c93f3f;">由機動X光視情況決定是否有需要派分流2去支援</span>，還有分流2是否需要回來線上也同上。</p>
-            <p class="note">7.檢查行李時記得，後方有空間就往後移動；如X光有發現後方還有空間，也麻煩提醒複查往後，避免行李卡住。</p>
-            <p class="note">8.只要機動X光（目前是2X）是閒置的，拐拐優先給2X處理。開3條線時，因拐拐不用在前面等候，分流先詢問是否可以一起放行，如選擇多組一起放，2X請視拐拐的組數及現場人力配置決定需要幾位複查；機組的部分優先X2一人獨立作業，如需複查再請一位複查幫忙。</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【肉品採樣】</div>
-            <p class="note">每日2-3件，2線X光負責記錄<span style="color:#c93f3f;">日期、地區、航班</span>；標籤及10號夾鏈袋暫存4線檢疫桶。</p>
-              
-            <p class="note">為確保採樣品質與作業效率，請各位X光人員在進行肉品採樣時，<span style="color:#c93f3f;">務必遵守以下規範</span>。
-               <button type="button" class="view-btn"
-                data-viewer-title="肉品採樣規範"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1760918312/%E8%82%89%E5%93%81%E6%8E%A1%E6%A8%A3%E8%A6%8F%E7%AF%84_zq84mc.jpg,">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【機場工作人員】</div>
-            <p class="note">除了帶貴賓的官員以外，機場工作人員一律走綠線或中間道；推空輪椅一律走中間道，如不聽勸，請回報給主管知道</p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【危機應對】</div>
-            <p class="note">看到有旅客受傷就立馬通報<span style="color:#c93f3f;">61999</span>，第一個發現旅客受傷的人，請立馬上前關心詢問是否需要協助。</p>
-          </div>
-          
-          <hr class="hr" />
-          <div class="section-title">重要事項</div>
-
-          <div class="duty-card">
-            <div class="tag">【C.D紅龍整理】</div>
-            <p class="note">C.D區紅龍擺放標準請參考圖片。
-              <button type="button" class="view-btn"
-                data-viewer-title="CD紅龍擺放位置"
-                data-viewer-images="
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8001_nqvndq.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8002_jp8tj0.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966439/C%E5%8D%8003_ibgite.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8004_iph0pr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966436/C%E5%8D%8005_qmdvgi.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966435/C%E5%8D%8006_clfz9n.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1761874511/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE01_nmzpwm.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE02_ayp24a.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906139/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE03_s9gqdb.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1762906137/C%E5%8D%80%E4%BD%8D%E7%BD%AE%E6%93%BA%E6%94%BE04_hmsbcv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966532/D%E5%8D%8001_tnw9iu.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966533/D%E5%8D%8002_htc9ql.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966535/D%E5%8D%8003_ztjk8l.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8004_iptkhv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8005_msfu3y.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8006_io6cuh.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8007_gyhpfr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966528/D%E5%8D%8008_uw2zvw.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966536/D%E5%8D%8009_p4bict.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966526/D%E5%8D%8010_nzzcbx.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966527/D%E5%8D%8011_ifydqv.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966531/D%E5%8D%8012_b2lxvt.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1770966538/D%E5%8D%8013_agu7mo.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8014_j8ircd.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8015_rrencj.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8016_xfizjr.jpg,
-                https://res.cloudinary.com/dcexvv7co/image/upload/v1776244718/D%E5%8D%8017_qwlovv.jpg">
-                查看
-              </button>
-            </p>
-          </div>
-
-          <div class="duty-card">
-            <div class="tag">【B哨下班清消】</div>
-            <p class="note">打掃由各線X光落實檢查/監督(請參閱備勤室公佈欄)。</p>
-            <p class="note">重點檢查/監督：B2分流：微波爐下<span style="color:#c93f3f;">三個櫃子都要確認</span>。</p>
-            <p class="note">3線檢查重點：督導旁櫃子與裡面都要檢查，還有書架是否有移開擦拭；冰箱裡門旁與底部抽屜，檢查是否有擦拭。</p>
-            <p class="note">4線檢查重點：手機架、門旁邊鏡子，確認是否有擦拭。</p>
-          </div>
+          <!-- 內容由 xray-data.js 結構化資料動態渲染 -->
+          <div id="xrayContent"></div>
         </div>
       </div>
     </div>
@@ -2073,6 +2565,9 @@
   </main>
 
   <script src="password.js?v=20260804"></script>
+  <script src="post-data.js?v=20261210"></script>
+  <script src="rule-data.js?v=20261210"></script>
+  <script src="xray-data.js?v=20261210"></script>
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-app-compat.js"></script>
@@ -2395,6 +2890,7 @@
           if(modalBody){ modalBody.scrollTop = 0; }
         }
       }
+      window.switchPostTab = switchPostTab;
 
       document.addEventListener('click', function(e){
         var t = e.target;
@@ -2422,6 +2918,8 @@
         el.classList.remove('active');
         el.setAttribute('aria-hidden','true');
       }
+      window.openModal = openModal;
+      window.closeModal = closeModal;
       
       ['modal-rule','modal-check','modal-link','modal-post','modal-xray','modal-tutorial','modal-xray-permission']
         .forEach(function(mid){
@@ -2651,6 +3149,9 @@
   function closeModal(id){
     const m = document.getElementById(id);
     if(!m) return;
+    if (document.activeElement && m.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     m.classList.remove("active");
     m.setAttribute("aria-hidden","true");
   }
@@ -2683,12 +3184,23 @@
       if(overlay.id === "modal-check") return "check";
       if(overlay.id === "modal-tutorial") return "tutorial";
       if(overlay.id === "modal-link") return "link";
-      
+      if(overlay.id === "modal-post"){
+        const panel = el.closest(".post-tab-panel");
+        const tab = panel && panel.getAttribute("data-post-panel");
+        if(tab === "flow" || tab === "guide" || tab === "review") return tab;
+      }
       if(overlay.id === "modal-xray") return "xray";
       if(overlay.id === "modal-search") return "search";
+      if(overlay.id === "modal-xray-permission") return "ignore";
     }
     if(el.closest("#notices")) return "notice";
     return "other";
+  }
+
+  function extractSearchText(el){
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".view-btn, .link-ext, .new-badge").forEach(n => n.remove());
+    return norm(clone.textContent || "");
   }
 
   function modalForScope(scope){
@@ -2707,12 +3219,29 @@
 
   function titleForEl(el, scope){
     if(scope === "notice"){
-      const t = norm(el.innerText || "");
-      const m = t.match(/^(\d{4}-\d{2}-\d{2})\s*(.+)$/);
-      return m ? (m[1] + " " + m[2].slice(0, 16)) : t.slice(0, 18);
+      const dateEl = el.querySelector(".notice-date");
+      const dateStr = dateEl ? norm(dateEl.textContent || "") : "";
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".new-badge, .notice-date, .view-btn").forEach(n => n.remove());
+      const bodyTxt = norm(clone.textContent || "");
+      return dateStr ? (dateStr + " " + bodyTxt.slice(0, 14)) : bodyTxt.slice(0, 18);
+    }
+    if(el.classList && el.classList.contains("tutorial-card")){
+      const tg = el.querySelector(".tutorial-card-title, .tag");
+      if(tg) return norm(tg.textContent || "");
     }
     const body = el.closest(".modal-body");
     if(body){
+      const postCard = el.closest(".post-group-card, .post-summary-card, .post-glossary-card");
+      if(postCard){
+        const postTitle = postCard.querySelector(".post-group-title, .post-summary-title, .post-glossary-title");
+        if(postTitle) return norm(postTitle.textContent || "");
+      }
+      const linkCard = el.closest(".lang-group, .link-section");
+      if(linkCard){
+        const linkTitle = linkCard.querySelector(".lang-group-title, .link-section-title");
+        if(linkTitle) return norm(linkTitle.textContent || "");
+      }
       const tags = $$(".tag", body);
       let last = null;
       for(const tg of tags){
@@ -2720,9 +3249,17 @@
           last = tg;
         }
       }
-      if(last) return norm(last.innerText || "");
+      if(last) return norm(last.textContent || "");
+      const secs = $$(".section-title", body);
+      let lastSec = null;
+      for(const sc of secs){
+        if(sc.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING){
+          lastSec = sc;
+        }
+      }
+      if(lastSec) return norm(lastSec.textContent || "");
       const sec = body.querySelector(".section-title");
-      if(sec) return norm(sec.innerText || "");
+      if(sec) return norm(sec.textContent || "");
     }
     return "";
   }
@@ -2734,21 +3271,33 @@
   function jumpTo(el){
     clearHits();
     el.classList.add("search-hit");
-    el.scrollIntoView({behavior:"smooth", block:"center"});
+    const scroller = el.closest(".modal-body") || el.closest("#notices");
+    if(scroller){
+      const sRect = scroller.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      const targetTop = scroller.scrollTop + (eRect.top - sRect.top) - Math.max(24, (scroller.clientHeight - eRect.height) / 2);
+      scroller.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    } else {
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
   }
 
   function buildIndex(){
     const nodes = [];
     $$("#notices .notice-item").forEach(el => nodes.push(el));
     $$(".modal-overlay .modal-body").forEach(body => {
-      $$(".note, .notice-item, li, .recent-check-card", body).forEach(el => nodes.push(el));
+      $$(".note, .notice-item, li, .recent-check-card, .post-summary-lead, .post-item, .post-term-row, .link-item, .tutorial-card", body).forEach(el => {
+        if(el.tagName === "LI" && el.closest(".post-item")) return;
+        if(el.classList.contains("note") && el.closest(".tutorial-card")) return;
+        nodes.push(el);
+      });
     });
     return Array.from(new Set(nodes)).map(el => {
-      const text = norm(el.innerText || "");
+      const text = extractSearchText(el);
       const scope = scopeFromEl(el);
       const title = titleForEl(el, scope);
       return { el, text, scope, title };
-    }).filter(x => x.text.length > 0 && x.scope !== "search");
+    }).filter(x => x.text.length > 0 && x.scope !== "search" && x.scope !== "ignore");
   }
 
   function mountCloseButtons(){
@@ -2781,8 +3330,15 @@
     const container = $("#searchResults");
     if(!container || !meta) return;
 
-    meta.textContent = `關鍵字：「${q}」｜找到 ${hits.length} 筆結果（顯示前 80 筆）`;
+    meta.textContent = hits.length > 80
+      ? `關鍵字：「${q}」｜找到 ${hits.length} 筆結果（顯示前 80 筆）`
+      : `關鍵字：「${q}」｜找到 ${hits.length} 筆結果`;
     container.innerHTML = "";
+
+    if(hits.length === 0){
+      container.innerHTML = `<div class="search-empty">找不到符合「${escHtml(q)}」的內容，請嘗試縮短或更換關鍵字。</div>`;
+      return;
+    }
 
     const scopeName = (s) => ({
       rule:"規定", check:"檢疫物", tutorial:"教程", link:"連結",
@@ -2796,15 +3352,18 @@
       const title = h.title ? `｜${escHtml(h.title)}` : "";
       div.innerHTML = `
         <div class="meta">${escHtml(scopeName(h.scope))}${title}</div>
-        <p class="note snippet">${highlight(snippet(h.text, q), q)}</p>
+        <p class="snippet">${highlight(snippet(h.text, q), q)}</p>
       `;
       div.addEventListener("click", () => {
         closeModal("modal-search");
 
         const modalId = modalForScope(h.scope);
         if(modalId){
+          if(modalId === "modal-post" && window.switchPostTab){
+            window.switchPostTab(h.scope, { resetScroll: false });
+          }
           openModal(modalId);
-          setTimeout(()=> jumpTo(h.el), 120);
+          requestAnimationFrame(() => setTimeout(()=> jumpTo(h.el), 60));
         }else{
           setTimeout(()=> jumpTo(h.el), 60);
         }
@@ -2815,6 +3374,8 @@
 
   function bindSearch(){
     const input = $("#globalSearch");
+    const clearBtn = $("#searchClearBtn");
+    const goBtn = $("#searchGoBtn");
     if(!input) return;
 
     let index = null;
@@ -2823,16 +3384,44 @@
       return index;
     }
 
-    input.addEventListener("keydown", (e) => {
-      if(e.key !== "Enter") return;
+    function syncClearBtn(){
+      if(!clearBtn) return;
+      clearBtn.classList.toggle("visible", input.value.length > 0);
+    }
+
+    function runSearch(){
       const q = norm(input.value);
       if(!q) return;
-
       const data = ensureIndex();
       const hits = data.filter(x => x.text.toLowerCase().includes(q.toLowerCase()));
       renderResults(q, hits);
+      const searchBody = document.querySelector("#modal-search .modal-body");
+      if(searchBody) searchBody.scrollTop = 0;
       openModal("modal-search");
+    }
+
+    input.addEventListener("input", syncClearBtn);
+    input.addEventListener("keydown", (e) => {
+      if(e.isComposing || e.keyCode === 229) return;
+      if(e.key !== "Enter") return;
+      e.preventDefault();
+      runSearch();
     });
+
+    if(goBtn){
+      goBtn.addEventListener("click", runSearch);
+    }
+
+    if(clearBtn){
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        syncClearBtn();
+        clearHits();
+        input.focus();
+      });
+    }
+
+    syncClearBtn();
   }
 
   // ====== 近期檢疫物資料與渲染 ======
@@ -2917,10 +3506,141 @@
     }).join('');
   }
 
+  // ====== 崗位結構化內容渲染（資料來源：post-data.js） ======
+  function formatPostText(raw){
+    return escHtml(raw || '')
+      .replace(/!!([^!]+)!!/g, '<span class="post-risk">$1</span>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="post-key">$1</strong>');
+  }
+
+  function renderViewerBtn(viewer){
+    if(!viewer || !Array.isArray(viewer.images) || viewer.images.length === 0) return '';
+    var title = escHtml(viewer.title || '圖片');
+    var list = escHtml(viewer.images.join(','));
+    var label = escHtml(viewer.label || '查看');
+    return '<button type="button" class="view-btn" data-viewer-title="' + title + '" data-viewer-images="' + list + '">' + label + '</button>';
+  }
+
+  function renderPostSummary(summary){
+    if(!summary) return '';
+    var bulletsHtml = (summary.bullets || []).map(function(b){
+      return '<li class="post-summary-item">' + formatPostText(b) + '</li>';
+    }).join('');
+    return [
+      '<section class="post-summary-card">',
+        '<div class="post-summary-top">',
+          '<span class="post-summary-badge">' + escHtml(summary.badge || '3 秒快速定位') + '</span>',
+          '<div class="post-summary-title">' + escHtml(summary.title || '') + '</div>',
+        '</div>',
+        summary.lead ? '<p class="post-summary-lead">' + formatPostText(summary.lead) + '</p>' : '',
+        bulletsHtml ? '<ul class="post-summary-list">' + bulletsHtml + '</ul>' : '',
+      '</section>'
+    ].join('');
+  }
+
+  function renderPostGroup(group){
+    if(!group) return '';
+    var itemsHtml = (group.items || []).map(function(item){
+      var parts = [];
+      if(item.scenario){
+        parts.push('<span class="post-scenario-badge">' + escHtml(item.scenario) + '</span><span class="post-scenario-arrow" aria-hidden="true">→</span>');
+      } else if(item.label){
+        parts.push('<span class="post-item-label">' + escHtml(item.label) + '</span>');
+      }
+      if(item.text){
+        parts.push('<span>' + formatPostText(item.text) + '</span>');
+      }
+      if(Array.isArray(item.subItems) && item.subItems.length > 0){
+        parts.push('<ul class="guide-sublist">' + item.subItems.map(function(s){
+          return '<li class="guide-subitem">' + formatPostText(s) + '</li>';
+        }).join('') + '</ul>');
+      }
+      if(Array.isArray(item.tiers) && item.tiers.length > 0){
+        parts.push('<div class="guide-tier-list">' + item.tiers.map(function(t){
+          return '<div class="guide-tier-row"><span class="guide-tier-key">' + escHtml(t.key || '') + '</span><span class="guide-tier-val">' + formatPostText(t.value || '') + '</span></div>';
+        }).join('') + '</div>');
+      }
+      if(item.viewer){
+        parts.push('<div class="post-viewer-row">' + renderViewerBtn(item.viewer) + '</div>');
+      }
+      return '<div class="post-item">' + parts.join('') + '</div>';
+    }).join('');
+
+    return [
+      '<section class="post-group-card">',
+        '<div class="post-group-header">',
+          '<span class="post-group-bar" aria-hidden="true"></span>',
+          '<div class="post-group-title">' + escHtml(group.title || '') + '</div>',
+        '</div>',
+        '<div class="post-group-list">' + itemsHtml + '</div>',
+      '</section>'
+    ].join('');
+  }
+
+  function renderPostGlossary(glossary){
+    if(!glossary || !Array.isArray(glossary.terms) || glossary.terms.length === 0) return '';
+    var termsHtml = glossary.terms.map(function(t){
+      return [
+        '<div class="post-term-row">',
+          '<span class="post-term-chip">' + escHtml(t.term || '') + '</span>',
+          '<span class="post-term-meaning">' + formatPostText(t.meaning || '') + '</span>',
+        '</div>'
+      ].join('');
+    }).join('');
+    return [
+      '<section class="post-glossary-card">',
+        '<div class="post-glossary-head">',
+          '<div class="post-glossary-title">' + escHtml(glossary.title || '術語速查') + '</div>',
+          glossary.viewer ? renderViewerBtn(glossary.viewer) : '',
+        '</div>',
+        '<div class="post-term-list">' + termsHtml + '</div>',
+      '</section>'
+    ].join('');
+  }
+
+  function renderPostPanels(){
+    var data = window.POST_GUIDE_DATA;
+    if(!data) return;
+    ['flow', 'guide', 'review'].forEach(function(key){
+      var panel = document.getElementById('panel-' + key);
+      var cfg = data[key];
+      if(!panel || !cfg) return;
+      var html = [
+        renderPostSummary(cfg.summary),
+        (cfg.groups || []).map(renderPostGroup).join(''),
+        renderPostGlossary(cfg.glossary)
+      ].join('');
+      panel.innerHTML = html;
+    });
+  }
+
+  function renderRuleModal(){
+    var data = window.RULE_GUIDE_DATA;
+    var container = document.getElementById('ruleContent');
+    if(!data || !container) return;
+    container.innerHTML = [
+      renderPostSummary(data.summary),
+      (data.groups || []).map(renderPostGroup).join('')
+    ].join('');
+  }
+
+  function renderXrayModal(){
+    var data = window.XRAY_GUIDE_DATA;
+    var container = document.getElementById('xrayContent');
+    if(!data || !container) return;
+    container.innerHTML = [
+      renderPostSummary(data.summary),
+      (data.groups || []).map(renderPostGroup).join('')
+    ].join('');
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    renderRuleModal();
+    renderPostPanels();
+    renderXrayModal();
+    renderRecentChecks();
     mountCloseButtons();
     bindSearch();
-    renderRecentChecks();
   });
 })();
 </script>

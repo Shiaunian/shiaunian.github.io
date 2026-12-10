@@ -18,20 +18,25 @@
 
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #555;
+      background: #090c12;
+      color: #e6ecf8;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
     }
 
     .phone {
       width: min(420px, 94vw);
-      background: var(--card);
-      border-radius: 0;
-      box-shadow: 0 6px 22px rgba(0,0,0,.25);
-      padding: 18px 10px 46px;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #111621;
+      border: 1px solid #242d3f;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.55);
+      padding: 22px 12px 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -42,166 +47,342 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      color: var(--brand);
+      color: #f1f5ff;
       font-weight: 800;
       font-size: var(--title-size);
+      letter-spacing: .04em;
       text-align: center;
       align-items: center;
-      margin: 0 12px 4px;
+      margin: 0 12px 0;
     }
 
     .title-row img {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.45));
     }
 
     .user-bar {
-      margin: 0 8px 6px;
-      padding: 6px 10px;
+      margin: 0 4px 2px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #e4f5ec;
-      color: #0f7a3b;
+      background: #122821;
+      border: 1px solid #245c47;
+      color: #5eead4;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-align: center;
+      letter-spacing: .04em;
     }
 
     .section {
-      margin: 0 6px;
-      padding: 10px 10px 8px;
+      margin: 0 4px;
+      padding: 12px 12px 11px;
       border-radius: 14px;
-      background: #eef0ff;
-      border: 1px solid #d8dcff;
+      background: #151b28;
+      border: 1px solid #263044;
     }
 
     .section-title {
-      margin: 0 0 6px;
-      font-size: 18px;
+      margin: 0 0 4px;
+      font-size: 16.5px;
       font-weight: 800;
-      color: #2f3161;
+      color: #f1f5ff;
       text-align: center;
-      letter-spacing: .15em;
+      letter-spacing: .1em;
     }
 
     .section-desc {
-      margin: 0 0 8px;
-      font-size: 14px;
-      color: #333;
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #9ba9c4;
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    .section-desc b {
+      color: #dbe4ff;
+    }
+
+    /* ===== 兩層式選擇階層 ===== */
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      background: #46509e;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .step-badge.sub {
+      background: #2b3554;
+      color: #c7d3ff;
+      border: 1px solid #48588a;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #dbe3f7;
+      letter-spacing: .03em;
     }
 
     .mode-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 4px;
     }
 
     .pill-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 8px 4px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: .15em;
-      background: #d0d3f2;
-      color: #2f3161;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 1.5px solid #303d5c;
+      border-radius: 12px;
+      padding: 10px 8px;
+      background: #192135;
+      color: #cad5ec;
       cursor: pointer;
+      transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .1s ease;
+    }
+
+    .pill-btn:hover {
+      background: #212c46;
+      border-color: #5a69a8;
+      color: #f1f5ff;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pill-btn-main {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8c9bb8;
+      letter-spacing: .02em;
     }
 
     .pill-btn.active {
-      background: #ba004c;
-      color: #fff;
+      background: linear-gradient(135deg, #272d5e 0%, #34244d 100%);
+      border-color: #848ff0;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(132, 143, 240, 0.24), 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .pill-btn.active .pill-btn-sub {
+      color: #cdd5ff;
+    }
+
+    .pill-btn.active .pill-btn-main::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #848ff0;
+      color: #0e1320;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* 第二層子項目縮排容器 */
+    .sub-tray {
+      margin-top: 10px;
+      margin-left: 8px;
+      padding: 10px 10px 11px;
+      border-radius: 11px;
+      background: #0d121c;
+      border: 1px solid #242f47;
+      border-left: 3px solid #767fd9;
     }
 
     .work-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
     }
 
     .work-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 8px 4px;
-      font-size: 14px;
-      font-weight: 800;
-      background: #2f3161;
-      color: #fff;
-      letter-spacing: .15em;
+      border: 1px solid #2c3a57;
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #172033;
+      color: #dce4f4;
+      letter-spacing: .08em;
       cursor: pointer;
-      min-height: 38px;
+      min-height: 36px;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+    }
+
+    .work-btn:hover {
+      background: #202c46;
+      border-color: #5b6cb3;
+      color: #ffffff;
+    }
+
+    .work-btn:active {
+      transform: scale(0.98);
     }
 
     .work-btn.active {
-      background: #c7a64a;
-      color: #fff;
+      background: #2f2612;
+      border-color: #e2b84c;
+      color: #fef0c7;
+      font-weight: 800;
+      box-shadow: 0 0 0 1px rgba(226, 184, 76, 0.28);
     }
 
     .lang-wrap {
-      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .lang-row {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #131a29;
+      border: 1px solid #222d44;
     }
 
     .lang-label {
       font-weight: 800;
-      color: #2f3161;
-      min-width: 62px;
-      font-size: 14px;
+      color: #cfd8f2;
+      min-width: 44px;
+      font-size: 13px;
       display: flex;
       align-items: center;
     }
 
     .level-btn {
-      border: none;
+      border: 1px solid #2f3d5c;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 14px;
-      background: #d0d3f2;
-      color: #2f3161;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #1a2338;
+      color: #cad5ec;
       cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+
+    .level-btn:hover {
+      background: #24304d;
+      border-color: #5b6cb3;
+      color: #ffffff;
     }
 
     .level-btn.active {
-      background: #c7a64a;
-      color: #fff;
+      background: #2f2612;
+      border-color: #e2b84c;
+      color: #fef0c7;
+      font-weight: 800;
+      box-shadow: 0 0 0 1px rgba(226, 184, 76, 0.28);
     }
 
+    /* 目前已選完整路徑列 */
     .current-choice {
-      margin-top: 6px;
-      font-size: 14px;
-      text-align: center;
-      color: #444;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #101624;
+      border: 1px solid #26324b;
+      font-size: 13px;
+      color: #a9b6d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      line-height: 1.5;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #202a46;
+      color: #d6dfff;
+      border: 1px solid #415182;
+    }
+
+    .path-chip.sub {
+      background: #2f2612;
+      color: #fef0c7;
+      border-color: #c9a13b;
+    }
+
+    .path-sep {
+      color: #6f7c9c;
+      font-weight: 900;
+    }
+
+    .path-pending {
+      color: #93a1be;
+      font-weight: 600;
     }
 
     /* 狀態區 */
     .status-card {
-      margin: 2px 6px 0;
-      padding: 8px 10px 10px;
+      margin: 0 4px;
+      padding: 10px 12px 11px;
       border-radius: 14px;
-      background: #f7f7ff;
-      border: 1px solid #dfe2ff;
+      background: #151b28;
+      border: 1px solid #263044;
     }
 
     .status-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      color: #2f3161;
-      margin-bottom: 4px;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #d4def2;
+      margin-bottom: 8px;
     }
 
     .status-row span {
       font-weight: 700;
+    }
+
+    #timerText {
+      color: #93c5fd;
+      white-space: nowrap;
     }
 
     .status-actions {
@@ -212,43 +393,64 @@
 
     .btn-main,
     .btn-secondary {
-      border: none;
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-size: 15px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: .15em;
+      letter-spacing: .12em;
       cursor: pointer;
       flex: 1;
       text-align: center;
       white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease;
+    }
+
+    .btn-main:active,
+    .btn-secondary:active,
+    .btn-back:active {
+      transform: scale(0.97);
     }
 
     .btn-main {
-      background: #2f3161;
-      color: #fff;
+      background: #202847;
+      border-color: #5b69b8;
+      color: #eef2ff;
+    }
+
+    .btn-main:hover:not(:disabled):not(.locked) {
+      background: #2a355e;
+      border-color: #8292eb;
     }
 
     .btn-main:disabled {
-      opacity: .4;
+      opacity: .55;
       cursor: default;
     }
 
     .btn-secondary {
-      background: #6c6e9e;
-      color: #fff;
+      background: #1a2236;
+      border-color: #4b5a82;
+      color: #dde5f7;
+    }
+
+    .btn-secondary:hover {
+      background: #232e47;
+      border-color: #7284b5;
+      color: #ffffff;
     }
 
     .hint-text {
       font-size: 12px;
-      color: #777;
-      margin-top: 4px;
+      color: #8895b2;
+      margin-top: 8px;
       text-align: center;
+      line-height: 1.5;
     }
 
     /* 底部返回 */
     .footer-actions {
-      margin: 8px 6px 0;
+      margin: 2px 4px 0;
       display: flex;
       justify-content: space-between;
       gap: 10px;
@@ -256,31 +458,63 @@
 
     .btn-back {
       flex: 1;
-      border: none;
-      border-radius: 14px;
-      padding: 8px 6px;
-      font-size: 15px;
+      border: 1px solid #49577a;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: .15em;
-      background: #6c6e9e;
-      color: #fff;
+      letter-spacing: .14em;
+      background: #1b2234;
+      color: #e2e8f0;
       cursor: pointer;
       text-align: center;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    }
+
+    .btn-back:hover {
+      background: #252f47;
+      border-color: #6d7ea8;
+      color: #ffffff;
     }
 
     .btn-back.secondary {
-      background: #a12a5e;
+      background: #291623;
+      border-color: #a63b69;
+      color: #fce7f3;
     }
 
-    /* ===== 通用彈出視窗 ===== */
+    .btn-back.secondary:hover {
+      background: #391e30;
+      border-color: #cf5489;
+    }
+
+    /* ===== 通用深色彈出視窗 ===== */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    body.modal-open .total-rank-fab {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.85);
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.45);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 999;
+      overflow: hidden;
+      z-index: 1100;
     }
 
     .modal-overlay.show {
@@ -288,21 +522,26 @@
     }
 
     .modal-card {
-      width: min(380px, 94vw);
-      max-height: 82vh;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.35);
-      padding: 10px 12px 12px;
+      width: min(400px, 100%);
+      max-height: min(85vh, 680px, 100%);
+      max-height: min(85dvh, 680px, 100%);
+      background: #111621;
+      border: 1px solid #2b364d;
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .modal-header {
+      flex: 0 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 4px;
+      align-items: center;
+      padding: 12px 14px;
+      background: #171e2d;
+      border-bottom: 1px solid #28334a;
       gap: 8px;
     }
 
@@ -313,46 +552,83 @@
     }
 
     .modal-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
-      color: #2f3161;
+      color: #f1f5ff;
     }
 
     .modal-sub {
       font-size: 12px;
-      color: #777;
+      color: #9ba9c4;
     }
 
     .modal-close {
-      border: none;
-      background: transparent;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #3c4d70;
+      background: #253049;
       font-size: 18px;
-      line-height: 1;
+      font-weight: 800;
+      line-height: 30px;
       cursor: pointer;
-      color: #666;
+      color: #e8eefc;
+      flex-shrink: 0;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .modal-close:hover {
+      background: #334263;
+      border-color: #6b7fc2;
     }
 
     .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
       font-size: 14px;
-      color: #222;
-      margin-top: 4px;
-      overflow: auto;
-      padding-right: 2px;
+      color: #e4ebf7;
+      background: #0e131d;
+      padding: 12px 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #36435e transparent;
+    }
+
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-track { background: transparent; }
+    .modal-body::-webkit-scrollbar-thumb { background: #36435e; border-radius: 999px; }
+
+    .modal-body div[style*="color:#555"] {
+      color: #a7b5d1 !important;
+    }
+
+    #wrongModal span[style*="color:#c62828"] {
+      color: #ff8a8a !important;
+    }
+
+    #wrongModal span[style*="color:#2e7d32"] {
+      color: #6ee7b7 !important;
     }
 
     .modal-footer {
-      margin-top: 8px;
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      background: #141a27;
+      border-top: 1px solid #263148;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
     }
 
     /* 題目內容卡片 */
     .question-card {
-      border-radius: 14px;
-      background: #f5f6ff;
-      padding: 8px 8px 10px;
-      border: 1px solid #e0e3ff;
+      border-radius: 12px;
+      background: #151c2b;
+      padding: 11px 12px;
+      border: 1px solid #27334c;
     }
 
     .question-meta {
@@ -360,31 +636,40 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      color: #555;
-      margin-bottom: 4px;
+      color: #9ba9c4;
+      margin-bottom: 7px;
     }
 
     .question-badge {
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: #2f3161;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
+      background: #3c4694;
+      color: #eef2ff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .question-text {
-      line-height: 1.6;
-      margin-bottom: 8px;
-      font-size: 14px;
-      color: #222;
+      flex: 1;
+      line-height: 1.65;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #f1f5ff;
     }
 
     .question-media-box {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       border-radius: 10px;
       overflow: hidden;
-      background: #ddd;
+      background: #0b0f17;
+      border: 1px solid #26324a;
       max-height: 200px;
     }
 
@@ -398,20 +683,33 @@
     .modal-options {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       margin-top: 4px;
     }
 
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .option-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 8px 10px;
+      flex: 1;
+      border: 1px solid #303f63;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 14px;
       text-align: left;
-      background: #e2e4ff;
-      color: #222;
+      background: #1a2338;
+      color: #e8eefc;
+      line-height: 1.45;
       cursor: pointer;
-      transition: background .15s, transform .05s;
+      transition: background-color .15s ease, border-color .15s ease, transform .05s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #23304c;
+      border-color: #6b7bd6;
     }
 
     .option-btn:active {
@@ -419,97 +717,116 @@
     }
 
     .option-btn.correct {
-      background: #d6f5dc;
-      border: 1px solid #46a663;
+      background: #143324;
+      border-color: #38a169;
+      color: #d1fae5;
     }
 
     .option-btn.wrong {
-      background: #ffd6d6;
-      border: 1px solid #d94a4a;
+      background: #3a191f;
+      border-color: #e0525e;
+      color: #ffd9dd;
     }
 
     /* 排行榜表格（在彈窗裡用） */
     .rank-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 4px;
+      font-size: 13.5px;
+      margin-top: 2px;
+      color: #e2e8f5;
     }
 
     .rank-table th,
     .rank-table td {
-      padding: 3px 4px;
-      border-bottom: 1px dashed #f1e0a8;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #263148;
       text-align: left;
       white-space: nowrap;
     }
 
     .rank-table th {
       font-weight: 800;
-      color: #5b4b18;
+      color: #f3d27a;
+      border-bottom: 1px solid #32405e;
     }
 
     .rank-empty {
-      font-size: 13px;
-      color: #666;
+      font-size: 13.5px;
+      color: #9ba9c4;
       text-align: center;
-      margin-top: 4px;
+      padding: 16px 8px;
     }
 
     .me-row {
-      background: #fff4c1;
+      background: rgba(234, 179, 8, 0.16);
+      color: #fef0c7;
+      font-weight: 700;
     }
 
     /* 開始作答按鈕狀態 */
     .btn-main.locked {
-      background: #2b2b2b !important;
-      color: #888 !important;
+      background: #1a202c !important;
+      border-color: #2d374c !important;
+      color: #6e7b96 !important;
       cursor: not-allowed !important;
+      box-shadow: none !important;
     }
 
     .btn-main.ready {
-      background: #c62828 !important;
-      color: #fff !important;
+      background: #2f161c !important;
+      border-color: #d64550 !important;
+      color: #ffe2e5 !important;
+      box-shadow: 0 0 0 1px rgba(214, 69, 80, 0.28);
+    }
+
+    .btn-main.ready:hover:not(:disabled) {
+      background: #401e26 !important;
+      border-color: #f0606b !important;
     }
 
     /* 每個挑戰項目當前前 3 名顯示區塊 */
     .top3-box {
-      margin-top: 6px;
-      padding: 6px 8px;
-      border-radius: 12px;
-      border: 1px solid #f9d98b;
-      background: linear-gradient(135deg,#fff7e0,#ffe8b3);
-      font-size: 12px;
-      color: #5a4305;
-      animation: top3Pop .35s ease-out;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid #594821;
+      background: linear-gradient(135deg, #211c11, #17150f);
+      font-size: 12.5px;
+      color: #f3dca0;
+      animation: top3Pop .3s ease-out;
     }
 
     .top3-title {
       font-weight: 800;
-      margin-bottom: 3px;
+      color: #fde68a;
+      margin-bottom: 5px;
     }
 
     .top3-list {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
 
     .top3-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 12.5px;
+      color: #ebeef8;
     }
 
     .top3-item span.score {
       font-weight: 700;
+      color: #fcd34d;
     }
 
     .top3-empty {
-      font-size: 12px;
-      color: #777;
+      font-size: 12.5px;
+      color: #a6b2cc;
       text-align: center;
+      padding: 2px 0;
     }
 
     @keyframes top3Pop {
@@ -543,6 +860,316 @@
       font-size: 11px;
       margin-left: 6px;
     }
+
+    /* ===== 左側懸浮「總分數排行」圓點入口與側滑抽屜 ===== */
+    .total-rank-fab {
+      position: fixed;
+      left: max(14px, calc(50% - 286px));
+      top: 26%;
+      z-index: 970;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1.5px solid #e5b94c;
+      background: linear-gradient(145deg, #2d2412 0%, #19150d 100%);
+      color: #fef0c7;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(229, 185, 76, 0.34);
+      transition: left .28s cubic-bezier(.22, 1, .36, 1), opacity .15s ease, transform .16s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .total-rank-fab:hover {
+      border-color: #fde07a;
+      background: linear-gradient(145deg, #3b2f16 0%, #231d11 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.62), 0 0 18px rgba(253, 224, 122, 0.48);
+      transform: scale(1.05);
+    }
+
+    .total-rank-fab:active {
+      transform: scale(0.95);
+    }
+
+    .total-rank-fab .fab-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .total-rank-fab .fab-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    .total-rank-fab.open {
+      left: min(calc(min(330px, 82vw) + 10px), calc(100vw - 64px));
+      border-color: #fde07a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 16px rgba(253, 224, 122, 0.42);
+    }
+
+    @media (max-width: 560px) {
+      .total-rank-fab {
+        left: 10px;
+        top: max(18px, env(safe-area-inset-top));
+        width: 46px;
+        height: 46px;
+      }
+      .total-rank-fab .fab-icon {
+        font-size: 15px;
+      }
+      .total-rank-fab .fab-label {
+        font-size: 10px;
+      }
+      .total-rank-fab.open {
+        left: min(calc(min(330px, 82vw) + 8px), calc(100vw - 54px));
+      }
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+      z-index: 960;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .total-rank-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 82vw);
+      max-width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      background: #111621;
+      border-right: 1px solid #2b364d;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-104%);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+      z-index: 965;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .total-rank-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 14px;
+      background: #171e2d;
+      border-bottom: 1px solid #28334a;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .drawer-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #fde68a;
+      letter-spacing: .04em;
+    }
+
+    .drawer-sub {
+      font-size: 11.5px;
+      color: #9ba9c4;
+    }
+
+    .drawer-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .drawer-refresh-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid #3c4d70;
+      background: #202940;
+      color: #dbe4ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .drawer-refresh-btn:hover {
+      background: #2b3857;
+      border-color: #6b7fc2;
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #0e131d;
+      padding: 12px;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #36435e transparent;
+    }
+
+    .drawer-body::-webkit-scrollbar { width: 6px; }
+    .drawer-body::-webkit-scrollbar-track { background: transparent; }
+    .drawer-body::-webkit-scrollbar-thumb { background: #36435e; border-radius: 999px; }
+
+    .total-my-card {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #241f12 0%, #171a26 100%);
+      border: 1px solid #635022;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .total-my-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #d7c083;
+      font-weight: 700;
+    }
+
+    .total-my-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .total-my-score {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fde68a;
+    }
+
+    .total-my-meta {
+      font-size: 12px;
+      color: #b5c3df;
+    }
+
+    .total-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .total-rank-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: #151c2b;
+      border: 1px solid #26324a;
+    }
+
+    .total-rank-row.is-me {
+      background: linear-gradient(135deg, #272214 0%, #1b2033 100%);
+      border-color: #c9a13b;
+      box-shadow: 0 0 0 1px rgba(201, 161, 59, 0.25);
+    }
+
+    .total-rank-pos {
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1f283e;
+      border: 1px solid #32405e;
+      color: #cbd5eb;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .total-rank-row.top1 .total-rank-pos { background: #3b2f10; border-color: #e5b94c; color: #fde68a; font-size: 16px; }
+    .total-rank-row.top2 .total-rank-pos { background: #262e3d; border-color: #9fb0cc; color: #e2e8f0; font-size: 16px; }
+    .total-rank-row.top3 .total-rank-pos { background: #332116; border-color: #c88352; color: #fcd9bd; font-size: 16px; }
+
+    .total-rank-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .total-rank-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f1f5ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .total-rank-detail {
+      font-size: 11.5px;
+      color: #93a2bf;
+      margin-top: 2px;
+    }
+
+    .total-rank-score-box {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .total-rank-score {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fcd34d;
+      line-height: 1.2;
+    }
+
+    .total-rank-unit {
+      font-size: 11px;
+      color: #a9b6d1;
+    }
+
+    .drawer-footer-note {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed #263148;
+      font-size: 11.5px;
+      color: #8290ad;
+      text-align: center;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -554,67 +1181,83 @@
 
     <div id="userBar" class="user-bar">目前登入：－</div>
 
-    <!-- 類型選擇 -->
+    <!-- 類型選擇（兩層式階層：步驟 1 主分類 ＞ 步驟 2 子項目） -->
     <section class="section">
       <h2 class="section-title">選擇挑戰類型</h2>
       <p class="section-desc">
-        先選 <b>工作挑戰</b> 或 <b>語言挑戰</b>，再選子項目後即可開始測驗。<br>
-        每次隨機從題庫抽出最多 20 題，題目一題一題彈出作答，滿分 100 分。
+        每次隨機抽最多 <b>20 題</b>・逐題彈出作答・滿分 <b>100 分</b>
       </p>
 
-      <div class="mode-toggle">
-        <button id="modeWork" class="pill-btn">工作挑戰</button>
-        <button id="modeLang" class="pill-btn">語言挑戰</button>
+      <div class="step-head">
+        <span class="step-badge">步驟 1</span>
+        <span class="step-title">主分類</span>
+      </div>
+      <div class="mode-toggle" role="tablist" aria-label="主分類">
+        <button id="modeWork" class="pill-btn" type="button">
+          <span class="pill-btn-main">工作挑戰</span>
+          <span class="pill-btn-sub">哨位與規定題庫</span>
+        </button>
+        <button id="modeLang" class="pill-btn" type="button">
+          <span class="pill-btn-main">語言挑戰</span>
+          <span class="pill-btn-sub">英・韓・越・日題庫</span>
+        </button>
       </div>
 
-      <!-- 工作挑戰 -->
-      <div id="workPanel" style="display:none;">
-        <div class="work-grid">
-          <button class="work-btn" data-category="work-pre">前導挑戰</button>
-          <button class="work-btn" data-category="work-review">複查挑戰</button>
-          <button class="work-btn" data-category="work-flow">分流挑戰</button>
-          <button class="work-btn" data-category="work-rule">規定挑戰</button>
+      <div class="sub-tray">
+        <div class="step-head">
+          <span class="step-badge sub">步驟 2</span>
+          <span id="subStepTitle" class="step-title">子項目（工作挑戰）</span>
+        </div>
+
+        <!-- 工作挑戰 -->
+        <div id="workPanel" style="display:none;">
+          <div class="work-grid">
+            <button class="work-btn" type="button" data-category="work-pre">前導挑戰</button>
+            <button class="work-btn" type="button" data-category="work-review">複查挑戰</button>
+            <button class="work-btn" type="button" data-category="work-flow">分流挑戰</button>
+            <button class="work-btn" type="button" data-category="work-rule">規定挑戰</button>
+          </div>
+        </div>
+
+        <!-- 語言挑戰 -->
+        <div id="langPanel" style="display:none;">
+          <div class="lang-wrap">
+            <div class="lang-row">
+              <div class="lang-label">英文</div>
+              <button class="level-btn" type="button" data-category="lang-en-quarantine">檢疫</button>
+              <button class="level-btn" type="button" data-category="lang-en-beginner">初級</button>
+              <button class="level-btn" type="button" data-category="lang-en-middle">中級</button>
+              <button class="level-btn" type="button" data-category="lang-en-advanced">高級</button>
+            </div>
+
+            <div class="lang-row">
+              <div class="lang-label">韓文</div>
+              <button class="level-btn" type="button" data-category="lang-kr-quarantine">檢疫</button>
+              <button class="level-btn" type="button" data-category="lang-kr-beginner">初級</button>
+              <button class="level-btn" type="button" data-category="lang-kr-middle">中級</button>
+              <button class="level-btn" type="button" data-category="lang-kr-advanced">高級</button>
+            </div>
+
+            <div class="lang-row">
+              <div class="lang-label">越南</div>
+              <button class="level-btn" type="button" data-category="lang-vn-quarantine">檢疫</button>
+              <button class="level-btn" type="button" data-category="lang-vn-beginner">初級</button>
+              <button class="level-btn" type="button" data-category="lang-vn-middle">中級</button>
+              <button class="level-btn" type="button" data-category="lang-vn-advanced">高級</button>
+            </div>
+
+            <div class="lang-row">
+              <div class="lang-label">日語</div>
+              <button class="level-btn" type="button" data-category="lang-jp-quarantine">檢疫</button>
+              <button class="level-btn" type="button" data-category="lang-jp-beginner">初級</button>
+              <button class="level-btn" type="button" data-category="lang-jp-middle">中級</button>
+              <button class="level-btn" type="button" data-category="lang-jp-advanced">高級</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 語言挑戰 -->
-      <div id="langPanel" style="display:none;">
-        <div class="lang-wrap">
-          <div class="lang-row">
-            <div class="lang-label">英文</div>
-            <button class="level-btn" data-category="lang-en-quarantine">檢疫</button>
-            <button class="level-btn" data-category="lang-en-beginner">初級</button>
-            <button class="level-btn" data-category="lang-en-middle">中級</button>
-            <button class="level-btn" data-category="lang-en-advanced">高級</button>
-          </div>
-
-          <div class="lang-row">
-            <div class="lang-label">韓文</div>
-            <button class="level-btn" data-category="lang-kr-quarantine">檢疫</button>
-            <button class="level-btn" data-category="lang-kr-beginner">初級</button>
-            <button class="level-btn" data-category="lang-kr-middle">中級</button>
-            <button class="level-btn" data-category="lang-kr-advanced">高級</button>
-          </div>
-
-          <div class="lang-row">
-            <div class="lang-label">越南</div>
-            <button class="level-btn" data-category="lang-vn-quarantine">檢疫</button>
-            <button class="level-btn" data-category="lang-vn-beginner">初級</button>
-            <button class="level-btn" data-category="lang-vn-middle">中級</button>
-            <button class="level-btn" data-category="lang-vn-advanced">高級</button>
-          </div>
-
-          <div class="lang-row">
-            <div class="lang-label">日語</div>
-            <button class="level-btn" data-category="lang-jp-quarantine">檢疫</button>
-            <button class="level-btn" data-category="lang-jp-beginner">初級</button>
-            <button class="level-btn" data-category="lang-jp-middle">中級</button>
-            <button class="level-btn" data-category="lang-jp-advanced">高級</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="currentChoice" class="current-choice">尚未選擇挑戰項目。</div>
+      <div id="currentChoice" class="current-choice"></div>
     </section>
 
     <!-- 狀態 + 操作 -->
@@ -641,6 +1284,30 @@
       <button id="logoutBtn" class="btn-back secondary">登出</button>
     </div>
   </main>
+
+  <!-- ===== 左側「總分數排行」懸浮入口與側滑抽屜 ===== -->
+  <button id="totalRankFab" class="total-rank-fab" type="button" aria-label="開啟總分數排行" aria-controls="totalRankDrawer" aria-expanded="false" title="總分數排行">
+    <span class="fab-icon" aria-hidden="true">🏆</span>
+    <span class="fab-label">總榜</span>
+  </button>
+
+  <div id="totalRankBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside id="totalRankDrawer" class="total-rank-drawer" role="dialog" aria-modal="true" aria-labelledby="totalRankTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <div id="totalRankTitle" class="drawer-title">🏆 總分數排行</div>
+        <div class="drawer-sub">加總所有挑戰項目成績（同分比總時間）</div>
+      </div>
+      <div class="drawer-header-actions">
+        <button id="totalRankRefreshBtn" class="drawer-refresh-btn" type="button">更新</button>
+        <button id="totalRankCloseBtn" class="modal-close" type="button" aria-label="關閉總分數排行">×</button>
+      </div>
+    </div>
+    <div id="totalRankBody" class="drawer-body">
+      <div class="rank-empty">點擊左側「總榜」載入總分數排行</div>
+    </div>
+  </aside>
 
   <!-- 共用語音播放器 -->
   <audio id="qaAudio"></audio>
@@ -674,7 +1341,7 @@
         <div id="resultText" style="line-height:1.7;"></div>
       </div>
       <div class="modal-footer">
-        <button id="viewWrongBtn" class="btn-main" style="flex:1;background:#c62828;color:#fff;">
+        <button id="viewWrongBtn" class="btn-main ready" style="flex:1;">
           查看錯誤
         </button>
         <button id="noSaveResultBtn" class="btn-secondary" style="flex:1;">不儲存</button>
@@ -716,17 +1383,34 @@
 
   <!-- 共用播放函式（給題目按鈕用） -->
   <script>
-    window.playAudio = function(src){
+    window.stopAudio = function(){
       var audio = document.getElementById('qaAudio');
       if(!audio) return;
-      // 若換了新來源就重新指定
-      if(audio.src.indexOf(src) === -1){
-        audio.src = src;
-      }
-      audio.currentTime = 0;
-      audio.play().catch(function(e){
+      try{
+        audio.pause();
+        audio.currentTime = 0;
+      }catch(e){}
+    };
+
+    window.playAudio = function(src){
+      var audio = document.getElementById('qaAudio');
+      if(!audio || !src) return;
+      try{
+        audio.pause();
+        if(audio.getAttribute('data-src') !== src){
+          audio.src = src;
+          audio.setAttribute('data-src', src);
+        }
+        audio.currentTime = 0;
+        var p = audio.play();
+        if(p && typeof p.catch === 'function'){
+          p.catch(function(e){
+            console && console.warn && console.warn('audio play error', e);
+          });
+        }
+      }catch(e){
         console && console.warn && console.warn('audio play error', e);
-      });
+      }
     };
   </script>
 
@@ -759,7 +1443,7 @@
       var userKey = acc + '|' + pwd;   // ★ 新增：給排行榜用
 
       if(!name || !bind || !acc || !pwd || bind.indexOf(acc + pwd) !== 0){
-        window.location.replace('T2日動植物檢疫登入系統.html');
+        window.location.replace('index.html');
         return;
       }
 
@@ -838,41 +1522,175 @@
       var wrongModalClose    = document.getElementById('wrongModalClose');
 
       // ===== 狀態 =====
+      var MIN_QUESTIONS = 20;
+      var EXAM_QUESTION_COUNT = 20;
       var currentCategory = null;
       var examQuestions = [];
       var currentIndex = 0;
       var correctCount = 0;
       var examStartTime = null;
       var timerId = null;
+      var nextQuestionTimerId = null;
+      var examSessionId = 0;
       var examInProgress = false;
       var lastResult = null;
       var lastExamDetail = null; // 存這次每一題的作答紀錄
+      var savingResult = false;
+      var reopenResultAfterWrong = false;
+      var rankRequestSeq = 0;
+      var top3RequestSeq = 0;
+      var totalRankRequestSeq = 0;
+      var totalRankOpen = false;
+
+      // ===== 總分數排行抽屜 DOM（提前取得以便與彈窗協同控制） =====
+      var totalRankFab        = document.getElementById('totalRankFab');
+      var totalRankBackdrop   = document.getElementById('totalRankBackdrop');
+      var totalRankDrawer     = document.getElementById('totalRankDrawer');
+      var totalRankBody       = document.getElementById('totalRankBody');
+      var totalRankCloseBtn   = document.getElementById('totalRankCloseBtn');
+      var totalRankRefreshBtn = document.getElementById('totalRankRefreshBtn');
+
+      // ===== 共用防呆與格式工具 =====
+      function escHtml(s){
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+      }
+
+      function normalizeUserKey(n){
+        n = String(n == null ? '' : n).trim();
+        n = n.replace(/\u3000/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+        n = n.replace(/[.#$\[\]\/]/g, '_');
+        return n ? encodeURIComponent(n) : '';
+      }
+
+      var myNormKey = normalizeUserKey(name);
+
+      function sanitizeScore(v){
+        if(v === null || v === undefined || v === ''){ return null; }
+        var n = Number(v);
+        if(!isFinite(n)){ return null; }
+        n = Math.round(n);
+        if(n < 0){ n = 0; }
+        if(n > 100){ n = 100; }
+        return n;
+      }
+
+      function sanitizeTimeMs(v){
+        var n = Number(v);
+        if(!isFinite(n) || n < 0){ return 0; }
+        return Math.round(n);
+      }
+
+      function sanitizeTimestamp(v){
+        var n = Number(v);
+        if(!isFinite(n) || n < 0){ return 0; }
+        return n;
+      }
+
+      function isCurrentUserRow(row, uid){
+        if(!row){ return false; }
+        if(row.userKey && row.userKey === userKey){ return true; }
+        if(myNormKey){
+          if(uid && uid === myNormKey){ return true; }
+          if(row.nameKey && row.nameKey === myNormKey){ return true; }
+          if(row.name && normalizeUserKey(row.name) === myNormKey){ return true; }
+        }
+        return false;
+      }
+
+      function getValidUniqueBank(categoryId){
+        var bank = QUESTION_BANK[categoryId];
+        if(!Array.isArray(bank) || !bank.length){ return []; }
+        var seen = Object.create(null);
+        var validList = [];
+
+        for(var i = 0; i < bank.length; i++){
+          var q = bank[i];
+          if(!q || typeof q !== 'object'){ continue; }
+          var opts = Array.isArray(q.options) ? q.options : [];
+          if(opts.length < 2){ continue; }
+          var ans = Number(q.answer);
+          if(!isFinite(ans) || Math.floor(ans) !== ans || ans < 0 || ans >= opts.length){
+            continue;
+          }
+          var normOpts = [];
+          for(var j = 0; j < opts.length; j++){
+            var o = opts[j];
+            if(typeof o === 'string'){
+              normOpts.push(o.trim());
+            }else if(o && typeof o === 'object'){
+              normOpts.push(String(o.text || '').trim() + '|' + String(o.audio || '').trim());
+            }else{
+              normOpts.push('');
+            }
+          }
+          var sig = [
+            String(q.text || '').trim(),
+            String(q.image || '').trim(),
+            String(q.audio || '').trim(),
+            normOpts.join('||'),
+            String(ans)
+          ].join('###');
+          if(seen[sig]){ continue; }
+          seen[sig] = true;
+          validList.push(q);
+        }
+        return validList;
+      }
+
+      function hasOpenModal(){
+        return !!document.querySelector('.modal-overlay.show');
+      }
+
+      function syncModalOpenState(){
+        var anyOpen = hasOpenModal();
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
 
       // ===== 工具 =====
+      var currentMode = 'work';
+      var subStepTitleEl = document.getElementById('subStepTitle');
+
       function setMode(mode){
+        currentMode = mode;
         if(mode === 'work'){
           modeWorkBtn.classList.add('active');
           modeLangBtn.classList.remove('active');
           workPanel.style.display = 'block';
           langPanel.style.display = 'none';
+          if(subStepTitleEl){ subStepTitleEl.textContent = '子項目（工作挑戰）'; }
         }else if(mode === 'lang'){
           modeLangBtn.classList.add('active');
           modeWorkBtn.classList.remove('active');
           workPanel.style.display = 'none';
           langPanel.style.display = 'block';
+          if(subStepTitleEl){ subStepTitleEl.textContent = '子項目（語言挑戰）'; }
+        }
+        if(!currentCategory){
+          updateCurrentChoice();
         }
       }
 
       function updateCurrentChoice(){
         if(!currentCategory || !CATEGORY_META[currentCategory]){
-          currentChoiceEl.textContent = '尚未選擇挑戰項目。';
+          var modeName = (currentMode === 'lang') ? '語言挑戰' : '工作挑戰';
+          currentChoiceEl.innerHTML =
+            '<span>已選路徑：</span>' +
+            '<span class="path-chip">' + modeName + '</span>' +
+            '<span class="path-sep">＞</span>' +
+            '<span class="path-pending">請選擇上方子項目</span>';
           if(typeof updateTop3Box === 'function'){
             updateTop3Box(null);
           }
           return;
         }
         var meta = CATEGORY_META[currentCategory];
-        currentChoiceEl.textContent = '目前挑戰：' + meta.group + ' - ' + meta.label;
+        currentChoiceEl.innerHTML =
+          '<span>已選路徑：</span>' +
+          '<span class="path-chip">' + meta.group + '</span>' +
+          '<span class="path-sep">＞</span>' +
+          '<span class="path-chip sub">' + meta.label + '</span>';
 
         if(typeof updateTop3Box === 'function'){
           updateTop3Box(currentCategory);
@@ -880,18 +1698,27 @@
       }
 
       function updateStartButtonState(){
-        if(!currentCategory){
-          startBtn.classList.add('locked');
-          startBtn.classList.remove('ready');
-          return;
-        }
-        var bank = QUESTION_BANK[currentCategory] || [];
-        if(bank.length >= 20){
+        if(examInProgress){
+          startBtn.disabled = true;
           startBtn.classList.remove('locked');
           startBtn.classList.add('ready');
+          return;
+        }
+        if(!currentCategory || !CATEGORY_META[currentCategory]){
+          startBtn.classList.add('locked');
+          startBtn.classList.remove('ready');
+          startBtn.disabled = true;
+          return;
+        }
+        var validBank = getValidUniqueBank(currentCategory);
+        if(validBank.length >= MIN_QUESTIONS){
+          startBtn.classList.remove('locked');
+          startBtn.classList.add('ready');
+          startBtn.disabled = false;
         } else {
           startBtn.classList.add('locked');
           startBtn.classList.remove('ready');
+          startBtn.disabled = true;
         }
       }
 
@@ -906,8 +1733,9 @@
       }
 
       function formatDuration(ms){
-        var sec = Math.floor(ms / 1000);
-        if(sec < 0){ sec = 0; }
+        var n = Number(ms);
+        if(!isFinite(n) || n < 0){ n = 0; }
+        var sec = Math.floor(n / 1000);
         var m = Math.floor(sec / 60);
         var s = sec % 60;
         return m + '分' + s + '秒';
@@ -934,56 +1762,89 @@
         }catch(e){}
       }
 
+      function clearNextQuestionTimer(){
+        if(nextQuestionTimerId){
+          clearTimeout(nextQuestionTimerId);
+          nextQuestionTimerId = null;
+        }
+      }
+
       function stopTimer(){
         if(timerId){
           clearInterval(timerId);
           timerId = null;
         }
+        clearNextQuestionTimer();
       }
 
       function resetExamState(){
+        examSessionId++;
         stopTimer();
+        if(typeof window.stopAudio === 'function'){
+          window.stopAudio();
+        }
         examStartTime = null;
         examQuestions = [];
         currentIndex = 0;
         correctCount = 0;
         examInProgress = false;
         lastResult = null;
+        lastExamDetail = null;
+        savingResult = false;
+        reopenResultAfterWrong = false;
+        if(questionModalBody){
+          questionModalBody.innerHTML = '';
+        }
         statusText.textContent = '尚未開始測驗';
         timerText.textContent = '時間：0分0秒';
         if(questionModalTimer){
           questionModalTimer.textContent = '作答時間：0分0秒';
         }
-        startBtn.disabled = false;
         startBtn.textContent = '開始作答';
+        updateStartButtonState();
       }
 
       function openModal(el){
-        if(el){ el.classList.add('show'); }
+        if(!el){ return; }
+        if(typeof setTotalRankDrawer === 'function' && totalRankOpen){
+          setTotalRankDrawer(false);
+        }
+        el.classList.add('show');
+        syncModalOpenState();
       }
+
       function closeModal(el){
-        if(el){ el.classList.remove('show'); }
+        if(!el){ return; }
+        el.classList.remove('show');
+        syncModalOpenState();
       }
 
       function refreshCategoryButtons() {
         var allBtns = document.querySelectorAll('[data-category]');
         allBtns.forEach(function(btn){
           var cat = btn.getAttribute('data-category');
-          var bank = QUESTION_BANK[cat] || [];
-          if(bank.length < 20){
+          var validBank = getValidUniqueBank(cat);
+          if(validBank.length < MIN_QUESTIONS){
             btn.style.display = 'none';
           } else {
-            btn.style.display = 'inline-block';
+            btn.style.display = '';
           }
+        });
+        var langRows = document.querySelectorAll('#langPanel .lang-row');
+        langRows.forEach(function(row){
+          var hasVisible = Array.prototype.some.call(row.querySelectorAll('.level-btn'), function(b){
+            return b.style.display !== 'none';
+          });
+          row.style.display = hasVisible ? '' : 'none';
         });
       }
 
-      // ===== 建立考卷 =====
+      // ===== 建立考卷（過濾異常題、去重、確保題數） =====
       function buildExamFromBank(categoryId){
-        var bank = QUESTION_BANK[categoryId] || [];
-        if(!bank.length){ return null; }
-        var pool = shuffle(bank.slice());
-        var count = pool.length >= 20 ? 20 : pool.length;
+        var validBank = getValidUniqueBank(categoryId);
+        if(validBank.length < MIN_QUESTIONS){ return null; }
+        var pool = shuffle(validBank.slice());
+        var count = Math.min(EXAM_QUESTION_COUNT, pool.length);
         var result = [];
         for(var i=0;i<count;i++){
           var raw = pool[i];
@@ -1008,7 +1869,7 @@
 
           shuffle(opts);
           result.push({
-            text: raw.text,
+            text: String(raw.text || ''),
             audio: raw.audio || '',   // ★ 新增：題目音檔
             image: raw.image || '',
             options: opts,
@@ -1021,10 +1882,19 @@
 
       // ===== 題目彈窗 =====
       function showCurrentQuestion(){
+        clearNextQuestionTimer();
+        if(typeof window.stopAudio === 'function'){
+          window.stopAudio();
+        }
+        if(!examInProgress){ return; }
         if(!examQuestions.length || currentIndex >= examQuestions.length){
           finishExam();
           return;
         }
+
+        var sessionId = examSessionId;
+        var expectedIndex = currentIndex;
+        var questionAnswered = false;
 
         var q = examQuestions[currentIndex];
         var total = examQuestions.length;
@@ -1040,14 +1910,14 @@
         html +=   '</div>';
 
         if(q.image){
-          html += '<div class="question-media-box"><img src="'+ q.image +'" alt="question image"></div>';
+          html += '<div class="question-media-box"><img src="'+ escHtml(q.image) +'" alt="question image"></div>';
         }
 
         // 題目列：文字 + 圓形播放鍵
         html += '<div class="question-row">';
         html +=   '<div class="question-text">' + (q.text || '') + '</div>';
         if(q.audio){
-          html += '<button type="button" class="audio-btn circle" onclick="playAudio(\''+ q.audio +'\')">▶</button>';
+          html += '<button type="button" class="audio-btn circle q-audio" data-audio="'+ escHtml(q.audio) +'" title="播放">▶</button>';
         }
         html += '</div>';
 
@@ -1058,13 +1928,13 @@
           var letter = letters[i] || '';
 
           html += '<div class="option-row">';
-          html +=   '<button class="option-btn" data-index="'+i+'">'
+          html +=   '<button type="button" class="option-btn" data-index="'+i+'">'
               + (letter ? (letter + '. ') : '')
               + (opt.text || '')
               + '</button>';
 
           if(opt.audio){
-            html += '<button type="button" class="audio-btn circle small opt-audio" data-audio="'+ opt.audio +'" title="播放">▶</button>';
+            html += '<button type="button" class="audio-btn circle small opt-audio" data-audio="'+ escHtml(opt.audio) +'" title="播放">▶</button>';
           }
 
           html += '</div>';
@@ -1074,8 +1944,8 @@
 
         questionModalBody.innerHTML = html;
 
-        // 小播放鍵：只播放，不觸發作答
-        var audioBtns = questionModalBody.querySelectorAll('.opt-audio');
+        // 題目與選項播放鍵：只播放，不觸發作答
+        var audioBtns = questionModalBody.querySelectorAll('.q-audio, .opt-audio');
         for(var t=0;t<audioBtns.length;t++){
           audioBtns[t].addEventListener('click', function(e){
             e.stopPropagation();
@@ -1084,24 +1954,28 @@
           });
         }
 
-        // 作答按鈕（只綁 option-btn，不綁播放鍵）
+        // 作答按鈕（只綁 option-btn，不綁播放鍵；含防連點鎖與場次驗證）
         var btns = questionModalBody.querySelectorAll('.option-btn');
         for(var j=0;j<btns.length;j++){
           (function(idx){
             btns[idx].addEventListener('click', function(){
-              if(!examInProgress){ return; }
+              if(!examInProgress || sessionId !== examSessionId || questionAnswered || currentIndex !== expectedIndex){
+                return;
+              }
+              questionAnswered = true;
 
-              var qNow = examQuestions[currentIndex];
+              var qNow = examQuestions[expectedIndex];
+              if(!qNow){ return; }
               var buttons = btns;
-
-              // 紀錄這題使用者選了哪個 & 有沒有答對
-              qNow.userIndex = idx;
-              qNow.isCorrect = !!(qNow.options[idx] && qNow.options[idx].correct);
 
               // 先全部 disable（只 disable 選項按鈕）
               for(var b=0;b<buttons.length;b++){
                 buttons[b].disabled = true;
               }
+
+              // 紀錄這題使用者選了哪個 & 有沒有答對
+              qNow.userIndex = idx;
+              qNow.isCorrect = !!(qNow.options[idx] && qNow.options[idx].correct);
 
               // 標出正確答案（在選項按鈕上加 class）
               for(var k=0;k<qNow.options.length;k++){
@@ -1111,14 +1985,22 @@
               }
 
               // 標記使用者選的
-              if(!(qNow.options[idx] && qNow.options[idx].correct)){
+              if(!qNow.isCorrect){
                 this.classList.add('wrong');
               }else{
                 correctCount++;
               }
 
-              // 0.6 秒後進入下一題
-              setTimeout(function(){
+              // 0.6 秒後進入下一題（可被中止／重置取消）
+              clearNextQuestionTimer();
+              nextQuestionTimerId = setTimeout(function(){
+                nextQuestionTimerId = null;
+                if(!examInProgress || sessionId !== examSessionId || currentIndex !== expectedIndex){
+                  return;
+                }
+                if(typeof window.stopAudio === 'function'){
+                  window.stopAudio();
+                }
                 currentIndex++;
                 if(currentIndex < examQuestions.length){
                   showCurrentQuestion();
@@ -1141,11 +2023,25 @@
           return;
         }
         stopTimer();
+        if(typeof window.stopAudio === 'function'){
+          window.stopAudio();
+        }
         examInProgress = false;
 
-        var usedMs = Date.now() - examStartTime;
+        var usedMs = Math.max(0, Date.now() - examStartTime);
         var total = examQuestions.length || 1;
-        var score = Math.round((correctCount / total) * 100);
+        // 以實際逐題結果交叉驗證答對數，杜絕任何計分漂移或溢位
+        var verifiedCorrect = 0;
+        for(var c = 0; c < examQuestions.length; c++){
+          if(examQuestions[c] && examQuestions[c].isCorrect === true){
+            verifiedCorrect++;
+          }
+        }
+        if(verifiedCorrect > total){ verifiedCorrect = total; }
+        correctCount = verifiedCorrect;
+
+        // 先乘 100 再除，避免浮點誤差（20 題時每題精確 5 分、滿分精確 100 分）
+        var score = Math.round((verifiedCorrect * 100) / total);
         if(score < 0){ score = 0; }
         if(score > 100){ score = 100; }
 
@@ -1153,15 +2049,22 @@
         lastResult = {
           categoryId: currentCategory,
           score: score,
-          timeMs: usedMs
+          timeMs: usedMs,
+          saved: false
         };
+        savingResult = false;
+        reopenResultAfterWrong = false;
+        if(saveResultBtn){
+          saveResultBtn.disabled = false;
+          saveResultBtn.textContent = '儲存到排行榜';
+        }
 
         var title = '本次挑戰';
         if(currentCategory && CATEGORY_META[currentCategory]){
           title = CATEGORY_META[currentCategory].label;
         }
 
-        statusText.textContent = '已完成：' + title + '｜答對 ' + correctCount + ' / ' + total + ' 題';
+        statusText.textContent = '已完成：' + title + '｜答對 ' + verifiedCorrect + ' / ' + total + ' 題';
         timerText.textContent = '時間：' + formatDuration(usedMs);
         if(questionModalTimer){
           questionModalTimer.textContent = '作答時間：' + formatDuration(usedMs);
@@ -1173,16 +2076,16 @@
           questions: examQuestions.slice()
         };
 
-        startBtn.disabled = false;
         startBtn.textContent = '重新作答';
+        updateStartButtonState();
 
         var msg = '';
-        msg += '<div><b>' + title + '</b></div>';
+        msg += '<div><b>' + escHtml(title) + '</b></div>';
         msg += '<div>本次成績：<b>' + score + ' 分</b></div>';
-        msg += '<div>答對題數：' + correctCount + ' / ' + total + '</div>';
+        msg += '<div>答對題數：' + verifiedCorrect + ' / ' + total + '</div>';
         msg += '<div>完成時間：' + formatDuration(usedMs) + '</div>';
         msg += '<div style="margin-top:6px;font-size:13px;color:#555;">';
-        msg += '是否要將本次成績儲存到排行榜？若已存在同名使用者，會以本次成績覆蓋。';
+        msg += '是否要將本次成績儲存到排行榜？若已存在同名使用者，會以本次成績覆蓋（不會重複累計總榜）。';
         msg += '</div>';
 
         resultTextEl.innerHTML = msg;
@@ -1193,6 +2096,10 @@
       if(wrongModalClose){
         wrongModalClose.addEventListener('click', function(){
           closeModal(wrongModal);
+          if(reopenResultAfterWrong && lastResult && !lastResult.saved){
+            reopenResultAfterWrong = false;
+            openModal(resultModal);
+          }
         });
       }
 
@@ -1231,7 +2138,7 @@
               html +=   '</div>';
 
               if(q.image){
-                html += '<div class="question-media-box"><img src="'+ q.image +'" alt=""></div>';
+                html += '<div class="question-media-box"><img src="'+ escHtml(q.image) +'" alt=""></div>';
               }
 
               html +=   '<div class="question-text">' + q.text + '</div>';
@@ -1256,28 +2163,67 @@
 
           wrongModalBody.innerHTML = html;
 
-          // 關掉成績視窗，開錯題視窗
+          // 關掉成績視窗，開錯題視窗（若尚未儲存，關閉錯題視窗後自動回到成績彈窗）
+          reopenResultAfterWrong = !!(lastResult && !lastResult.saved);
           closeModal(resultModal);
           openModal(wrongModal);
         });
       }
 
-      // ===== 從 Firebase 讀取排行榜（依 categoryId）=====
+      // ===== 從 Firebase 讀取排行榜（依 categoryId；含防呆清洗與同名去重）=====
       function fetchRankListFromFirebase(categoryId, cb){
-        if(!categoryId){ cb([]); return; }
+        if(!categoryId || !CATEGORY_META[categoryId]){ cb([]); return; }
         db.ref('challengeRank/' + categoryId).once('value')
           .then(function(snap){
             var val = snap.val() || {};
-            var list = Object.keys(val).map(function(k){
-              return val[k];
+            var perUser = Object.create(null);
+
+            Object.keys(val).forEach(function(entryKey){
+              var row = val[entryKey];
+              if(!row || typeof row !== 'object'){ return; }
+
+              var score = sanitizeScore(row.score);
+              if(score === null){ return; } // 跳過無效／損毀分數紀錄
+
+              var timeMs = sanitizeTimeMs(row.timeMs);
+              var updatedAt = sanitizeTimestamp(row.updatedAt);
+              var displayName = String(row.name || '').trim() || '-';
+              var uid = normalizeUserKey(displayName) || String(row.nameKey || row.userKey || entryKey);
+              if(!uid){ return; }
+
+              var cleanRow = {
+                uid: uid,
+                name: displayName,
+                nameKey: row.nameKey || uid,
+                userKey: row.userKey || '',
+                score: score,
+                timeMs: timeMs,
+                updatedAt: updatedAt,
+                isMe: isCurrentUserRow(row, uid)
+              };
+
+              // 若雲端殘留舊 key 與新 nameKey 並存，僅保留最新紀錄（同時間取較高分、再取較短時間）
+              var prev = perUser[uid];
+              if(
+                !prev ||
+                cleanRow.updatedAt > prev.updatedAt ||
+                (cleanRow.updatedAt === prev.updatedAt && cleanRow.score > prev.score) ||
+                (cleanRow.updatedAt === prev.updatedAt && cleanRow.score === prev.score && cleanRow.timeMs < prev.timeMs)
+              ){
+                if(prev && prev.isMe){ cleanRow.isMe = true; }
+                perUser[uid] = cleanRow;
+              }else if(cleanRow.isMe){
+                prev.isMe = true;
+              }
             });
 
-            // 排序：分數高優先；同分時間短優先
-            list.sort(function(a,b){
-              a = a || {}; b = b || {};
-              var as = Number(a.score||0), bs = Number(b.score||0);
-              if(as !== bs) return bs - as;
-              return Number(a.timeMs||0) - Number(b.timeMs||0);
+            var list = Object.keys(perUser).map(function(uid){ return perUser[uid]; });
+
+            // 排序：分數高優先 → 同分時間短優先 → 最近更新優先
+            list.sort(function(a, b){
+              if(b.score !== a.score) return b.score - a.score;
+              if(a.timeMs !== b.timeMs) return a.timeMs - b.timeMs;
+              return b.updatedAt - a.updatedAt;
             });
 
             cb(list);
@@ -1290,6 +2236,7 @@
 
       // ===== 排行榜 =====
       function renderRank(categoryId){
+        var reqId = ++rankRequestSeq;
         rankModalBody.innerHTML = '';
         if(!categoryId || !CATEGORY_META[categoryId]){
           rankModalTitle.textContent = '排行榜';
@@ -1304,6 +2251,7 @@
         rankModalBody.innerHTML = '<div class="rank-empty">讀取中...</div>';
 
         fetchRankListFromFirebase(categoryId, function(list){
+          if(reqId !== rankRequestSeq){ return; }
           if(!list.length){
             rankModalBody.innerHTML = '<div class="rank-empty">目前尚無成績紀錄。</div>';
             return;
@@ -1316,12 +2264,12 @@
 
           for(var i=0;i<list.length;i++){
             var row = list[i] || {};
-            var cls = (row.userKey === userKey) ? ' class="me-row"' : '';
+            var cls = row.isMe ? ' class="me-row"' : '';
             html += '<tr'+cls+'>';
             html += '<td>' + (i+1) + '</td>';
-            html += '<td>' + (row.name || '-') + '</td>';
-            html += '<td>' + (row.score || 0) + '分</td>';
-            html += '<td>' + formatDuration(row.timeMs || 0) + '</td>';
+            html += '<td>' + escHtml(row.name || '-') + '</td>';
+            html += '<td>' + row.score + '分</td>';
+            html += '<td>' + formatDuration(row.timeMs) + '</td>';
             html += '</tr>';
           }
 
@@ -1333,6 +2281,7 @@
       // ===== 顯示目前挑戰項目 Top 3 =====
       function updateTop3Box(categoryId){
         if(!top3Box){ return; }
+        var reqId = ++top3RequestSeq;
         top3Box.innerHTML = '';
 
         if(!categoryId || !CATEGORY_META[categoryId]){
@@ -1344,6 +2293,7 @@
         top3Box.innerHTML = '<div class="top3-empty">讀取前 3 名中...</div>';
 
         fetchRankListFromFirebase(categoryId, function(list){
+          if(reqId !== top3RequestSeq){ return; }
           if(!list.length){
             top3Box.innerHTML = '<div class="top3-empty">目前尚無排行榜紀錄，完成挑戰並儲存成績後會顯示前 3 名。</div>';
             return;
@@ -1357,8 +2307,8 @@
           for(var i=0;i<max;i++){
             var row = list[i] || {};
             html += '<div class="top3-item">';
-            html +=   '<span>' + medals[i] + ' ' + (row.name || '-') + '</span>';
-            html +=   '<span class="score">' + (row.score || 0) + '分 / ' + formatDuration(row.timeMs || 0) + '</span>';
+            html +=   '<span>' + medals[i] + ' ' + escHtml(row.name || '-') + '</span>';
+            html +=   '<span class="score">' + row.score + '分 / ' + formatDuration(row.timeMs) + '</span>';
             html += '</div>';
           }
           html += '</div>';
@@ -1369,22 +2319,20 @@
 
       // ===== 事件：切換 mode =====
       modeWorkBtn.addEventListener('click', function(){
+        if(examInProgress){ return; }
         setMode('work');
       });
       modeLangBtn.addEventListener('click', function(){
+        if(examInProgress){ return; }
         setMode('lang');
       });
-      setMode('work');
-      
-      // 初始化：依照題庫數量隱藏未滿 20 題的項目，並更新開始作答按鈕 & Top3
-      refreshCategoryButtons();
-      updateStartButtonState();
-      updateCurrentChoice();
 
       // 工作挑戰
       var workBtns = workPanel.querySelectorAll('.work-btn');
       for (var i = 0; i < workBtns.length; i++) {
         workBtns[i].addEventListener('click', function () {
+          if(examInProgress){ return; }
+
           // 清除工作挑戰按鈕 active 樣式
           for (var k = 0; k < workBtns.length; k++) {
             workBtns[k].classList.remove('active');
@@ -1406,10 +2354,8 @@
           // 更新目前挑戰文字
           updateCurrentChoice();
 
-          // 更新開始作答按鈕狀態（暗色 / 紅底）
-          if (typeof updateStartButtonState === 'function') {
-            updateStartButtonState();
-          }
+          // 更新開始作答按鈕狀態
+          updateStartButtonState();
         });
       }
 
@@ -1417,6 +2363,8 @@
       var levelBtns = langPanel.querySelectorAll('.level-btn');
       for (var j = 0; j < levelBtns.length; j++) {
         levelBtns[j].addEventListener('click', function () {
+          if(examInProgress){ return; }
+
           // 清除語言等級 active 樣式
           for (var k = 0; k < levelBtns.length; k++) {
             levelBtns[k].classList.remove('active');
@@ -1437,10 +2385,8 @@
           // 更新目前挑戰文字
           updateCurrentChoice();
 
-          // 更新開始作答按鈕狀態（暗色 / 紅底）
-          if (typeof updateStartButtonState === 'function') {
-            updateStartButtonState();
-          }
+          // 更新開始作答按鈕狀態
+          updateStartButtonState();
         });
       }
 
@@ -1453,9 +2399,10 @@
           alert('請先選擇挑戰類型與子項目。');
           return;
         }
-        var bank = QUESTION_BANK[currentCategory] || [];
-        if(!bank.length){
-          alert('這個挑戰目前尚未設定題目，請之後再試試，或由管理員新增題庫。');
+        var validBank = getValidUniqueBank(currentCategory);
+        if(validBank.length < MIN_QUESTIONS){
+          alert('這個挑戰的有效不重複題目不足 ' + MIN_QUESTIONS + ' 題，目前無法開始測驗。');
+          updateStartButtonState();
           return;
         }
 
@@ -1465,12 +2412,21 @@
           return;
         }
 
+        // 先確保其他彈窗與總榜抽屜關閉，並徹底重置任何殘留計時器／場次
+        if(totalRankOpen){ setTotalRankDrawer(false); }
+        closeModal(resultModal);
+        closeModal(wrongModal);
+        closeModal(rankModal);
+        resetExamState();
+
+        var sessionId = examSessionId;
         examQuestions = exam;
         currentIndex = 0;
         correctCount = 0;
         examStartTime = Date.now();
         examInProgress = true;
         lastResult = null;
+        lastExamDetail = null;
 
         statusText.textContent = '作答中（共 ' + examQuestions.length + ' 題）';
         timerText.textContent = '時間：0分0秒';
@@ -1480,14 +2436,11 @@
 
         stopTimer();
         timerId = setInterval(function(){
-          if(!examStartTime){
-            timerText.textContent = '時間：0分0秒';
-            if(questionModalTimer){
-              questionModalTimer.textContent = '作答時間：0分0秒';
-            }
+          if(!examInProgress || sessionId !== examSessionId || !examStartTime){
+            stopTimer();
             return;
           }
-          var diff = Date.now() - examStartTime;
+          var diff = Math.max(0, Date.now() - examStartTime);
           var txt = formatDuration(diff);
           timerText.textContent = '時間：' + txt;
           if(questionModalTimer){
@@ -1513,62 +2466,87 @@
 
       // 成績彈窗
       resultModalClose.addEventListener('click', function(){
+        reopenResultAfterWrong = false;
         closeModal(resultModal);
       });
 
       saveResultBtn.addEventListener('click', function(){
-        if(!lastResult || !lastResult.categoryId){
+        if(savingResult){ return; }
+        if(!lastResult || !lastResult.categoryId || !CATEGORY_META[lastResult.categoryId]){
           alert('目前沒有可儲存的成績。');
           return;
         }
-
-        // ✅ 同名覆蓋：用「名字(正規化後)」當排行榜 key
-        function normNameKey(n){
-          n = String(n || '').trim();
-          n = n.replace(/\u3000/g,' ').replace(/\s+/g,' ');
-          n = n.toLowerCase(); // 如果你想區分大小寫，把這行刪掉
-          // Firebase key 不能含 . # $ [ ] /
-          n = n.replace(/[.#$\[\]\/]/g,'_');
-          return encodeURIComponent(n);
+        if(lastResult.saved){
+          alert('本次成績已經儲存過了。');
+          return;
         }
 
-        var nameKey = normNameKey(name);
+        var nameKey = normalizeUserKey(name);
         if(!nameKey){
           alert('名稱不可為空白。');
           return;
         }
 
-        // ✅ 用 nameKey 當 key：同名會直接覆蓋舊資料（不會新增第二筆）
-        var path = 'challengeRank/' + lastResult.categoryId + '/' + nameKey;
+        var safeScore = sanitizeScore(lastResult.score);
+        if(safeScore === null){
+          alert('成績資料異常，無法儲存。');
+          return;
+        }
+        var safeTime = sanitizeTimeMs(lastResult.timeMs);
+        var savedCatId = lastResult.categoryId;
+
+        // ✅ 用 nameKey 當 key：同名直接覆蓋舊資料（不會新增第二筆，不會灌水總榜）
+        var path = 'challengeRank/' + savedCatId + '/' + nameKey;
+
+        savingResult = true;
+        saveResultBtn.disabled = true;
+        saveResultBtn.textContent = '儲存中...';
 
         db.ref(path).set({
           name: name,          // 顯示用原名
           nameKey: nameKey,    // 方便除錯/查詢
           acc: acc,
-          userKey: userKey,    // 仍保留你原本的 userKey
-          score: lastResult.score,
-          timeMs: lastResult.timeMs,
+          userKey: userKey,    // 仍保留原本的 userKey
+          score: safeScore,
+          timeMs: safeTime,
           updatedAt: Date.now()
         }).then(function(){
-          alert('已儲存到排行榜（雲端，同名會覆蓋舊紀錄）');
+          savingResult = false;
+          if(lastResult && lastResult.categoryId === savedCatId){
+            lastResult.saved = true;
+          }
+          reopenResultAfterWrong = false;
+          saveResultBtn.textContent = '已儲存';
 
-          if(typeof updateTop3Box === 'function'){
-            updateTop3Box(lastResult.categoryId);
+          if(typeof updateTop3Box === 'function' && currentCategory === savedCatId){
+            updateTop3Box(savedCatId);
+          }
+          if(rankModal && rankModal.classList.contains('show') && currentCategory === savedCatId){
+            renderRank(savedCatId);
+          }
+          if(totalRankOpen){
+            renderTotalRank();
           }
 
           closeModal(resultModal);
+          alert('已儲存到排行榜（雲端，同名會覆蓋舊紀錄）');
         }).catch(function(err){
+          savingResult = false;
+          saveResultBtn.disabled = false;
+          saveResultBtn.textContent = '儲存到排行榜';
           alert('儲存失敗：' + err);
         });
       });
 
       // 新增：不儲存按鈕點擊時關閉視窗
       noSaveResultBtn.addEventListener('click', function(){
+        reopenResultAfterWrong = false;
         closeModal(resultModal);
       });
 
       // 查看排行榜
       viewRankBtn.addEventListener('click', function(){
+        if(examInProgress){ return; }
         if(!currentCategory || !CATEGORY_META[currentCategory]){
           alert('請先選擇挑戰項目。');
           return;
@@ -1583,10 +2561,20 @@
 
       // 返回主頁 / 登出
       backMainBtn.addEventListener('click', function(){
+        if(examInProgress){
+          var sure = confirm('測驗尚在進行中，確定要返回主頁嗎？本次作答將不會計分。');
+          if(!sure){ return; }
+          resetExamState();
+        }
         window.location.href = 'main.html';
       });
 
       logoutBtn.addEventListener('click', function(){
+        if(examInProgress){
+          var sure = confirm('測驗尚在進行中，確定要登出嗎？本次作答將不會計分。');
+          if(!sure){ return; }
+          resetExamState();
+        }
         try{
           localStorage.removeItem('t2_user_bind');
           localStorage.removeItem('t2_user_name');
@@ -1596,11 +2584,240 @@
         window.location.replace('index.html');
       });
 
-      // 初始化
-      resetExamState();
-      updateCurrentChoice();
+      // ===== 總分數排行（左側側滑抽屜） =====
+      function fetchTotalRankFromFirebase(cb){
+        db.ref('challengeRank').once('value')
+          .then(function(snap){
+            var allCats = snap.val() || {};
+            var perUserCat = Object.create(null); // uid -> { name, isMe, cats: { catId: rec } }
+
+            Object.keys(allCats).forEach(function(catId){
+              // 僅採計正式挑戰項目，避免測試／異常節點灌水
+              if(!CATEGORY_META[catId]){ return; }
+              var catNode = allCats[catId];
+              if(!catNode || typeof catNode !== 'object'){ return; }
+
+              Object.keys(catNode).forEach(function(entryKey){
+                var row = catNode[entryKey];
+                if(!row || typeof row !== 'object'){ return; }
+
+                var curScore = sanitizeScore(row.score);
+                if(curScore === null){ return; } // 跳過異常／非數值分數，杜絕 NaN 與誤算項目數
+
+                var curTime = sanitizeTimeMs(row.timeMs);
+                var curUpd  = sanitizeTimestamp(row.updatedAt);
+
+                var displayName = String(row.name || '').trim() || '-';
+                var uid = normalizeUserKey(displayName) || String(row.nameKey || row.userKey || entryKey);
+                if(!uid){ return; }
+
+                if(!perUserCat[uid]){
+                  perUserCat[uid] = {
+                    uid: uid,
+                    name: displayName,
+                    isMe: false,
+                    cats: Object.create(null)
+                  };
+                }
+                if(isCurrentUserRow(row, uid)){
+                  perUserCat[uid].isMe = true;
+                }
+                if(displayName !== '-'){
+                  perUserCat[uid].name = displayName;
+                }
+
+                // 同一項目若因舊資料出現重複 key，僅保留最新一筆（同時間取高分、再取短時間）避免重複加總
+                var prev = perUserCat[uid].cats[catId];
+                if(
+                  !prev ||
+                  curUpd > prev.updatedAt ||
+                  (curUpd === prev.updatedAt && curScore > prev.score) ||
+                  (curUpd === prev.updatedAt && curScore === prev.score && curTime < prev.timeMs)
+                ){
+                  perUserCat[uid].cats[catId] = {
+                    score: curScore,
+                    timeMs: curTime,
+                    updatedAt: curUpd
+                  };
+                }
+              });
+            });
+
+            var list = Object.keys(perUserCat).map(function(uid){
+              var u = perUserCat[uid];
+              var totalScore = 0;
+              var totalTimeMs = 0;
+              var latestUpdatedAt = 0;
+              var catIds = Object.keys(u.cats);
+
+              catIds.forEach(function(cid){
+                var rec = u.cats[cid];
+                totalScore += rec.score;
+                totalTimeMs += rec.timeMs;
+                if(rec.updatedAt > latestUpdatedAt){
+                  latestUpdatedAt = rec.updatedAt;
+                }
+              });
+
+              return {
+                uid: uid,
+                name: u.name,
+                totalScore: totalScore,
+                totalTimeMs: totalTimeMs,
+                completedCount: catIds.length,
+                latestUpdatedAt: latestUpdatedAt,
+                isMe: !!u.isMe
+              };
+            }).filter(function(item){
+              return item.completedCount > 0;
+            });
+
+            // 排序：總分高優先 → 同分比總作答時間短 → 再比最近完成時間新
+            list.sort(function(a, b){
+              if(b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+              if(a.totalTimeMs !== b.totalTimeMs) return a.totalTimeMs - b.totalTimeMs;
+              return b.latestUpdatedAt - a.latestUpdatedAt;
+            });
+
+            cb(list);
+          })
+          .catch(function(err){
+            console && console.warn && console.warn('fetch total rank error', err);
+            cb([]);
+          });
+      }
+
+      function renderTotalRank(){
+        if(!totalRankBody){ return; }
+        var reqId = ++totalRankRequestSeq;
+        totalRankBody.innerHTML = '<div class="rank-empty">讀取總分數排行中...</div>';
+
+        fetchTotalRankFromFirebase(function(list){
+          if(reqId !== totalRankRequestSeq){ return; }
+          if(!list.length){
+            totalRankBody.innerHTML = '<div class="rank-empty">目前尚無任何挑戰成績紀錄，完成測驗並儲存成績後即可上榜！</div>';
+            return;
+          }
+
+          var myIndex = -1;
+          for(var m=0; m<list.length; m++){
+            if(list[m].isMe){ myIndex = m; break; }
+          }
+
+          var html = '';
+          if(myIndex >= 0){
+            var me = list[myIndex];
+            html += '<div class="total-my-card">';
+            html +=   '<div class="total-my-head"><span>我的總成績</span><span>目前第 ' + (myIndex + 1) + ' 名</span></div>';
+            html +=   '<div class="total-my-stats">';
+            html +=     '<span class="total-my-score">' + me.totalScore + ' 分</span>';
+            html +=     '<span class="total-my-meta">已完成 ' + me.completedCount + ' 項・總計 ' + formatDuration(me.totalTimeMs) + '</span>';
+            html +=   '</div>';
+            html += '</div>';
+          }
+
+          var medals = ['🥇', '🥈', '🥉'];
+          html += '<div class="total-rank-list">';
+          for(var i=0; i<list.length; i++){
+            var item = list[i];
+            var cls = 'total-rank-row';
+            if(i === 0) cls += ' top1';
+            else if(i === 1) cls += ' top2';
+            else if(i === 2) cls += ' top3';
+            if(item.isMe) cls += ' is-me';
+
+            var posText = (i < 3) ? medals[i] : String(i + 1);
+            html += '<div class="' + cls + '">';
+            html +=   '<div class="total-rank-pos">' + posText + '</div>';
+            html +=   '<div class="total-rank-info">';
+            html +=     '<div class="total-rank-name">' + escHtml(item.name) + (item.isMe ? '（我）' : '') + '</div>';
+            html +=     '<div class="total-rank-detail">完成 ' + item.completedCount + ' 項・累計 ' + formatDuration(item.totalTimeMs) + '</div>';
+            html +=   '</div>';
+            html +=   '<div class="total-rank-score-box">';
+            html +=     '<div class="total-rank-score">' + item.totalScore + '</div>';
+            html +=     '<div class="total-rank-unit">總分</div>';
+            html +=   '</div>';
+            html += '</div>';
+          }
+          html += '</div>';
+          html += '<div class="drawer-footer-note">依每位同仁於所有工作與語言挑戰的儲存成績加總排序；同分時以累計作答時間較短者優先。</div>';
+
+          totalRankBody.innerHTML = html;
+        });
+      }
+
+      function setTotalRankDrawer(open){
+        var nextOpen = !!open;
+        // 作答中或任何彈窗開啟時，禁止打開總榜抽屜，避免覆蓋／干擾測驗
+        if(nextOpen && (examInProgress || hasOpenModal())){
+          return;
+        }
+        totalRankOpen = nextOpen;
+        if(totalRankDrawer){
+          totalRankDrawer.classList.toggle('open', totalRankOpen);
+          totalRankDrawer.setAttribute('aria-hidden', totalRankOpen ? 'false' : 'true');
+        }
+        if(totalRankBackdrop){
+          totalRankBackdrop.classList.toggle('open', totalRankOpen);
+          totalRankBackdrop.setAttribute('aria-hidden', totalRankOpen ? 'false' : 'true');
+        }
+        if(totalRankFab){
+          totalRankFab.classList.toggle('open', totalRankOpen);
+          totalRankFab.setAttribute('aria-expanded', totalRankOpen ? 'true' : 'false');
+        }
+        if(totalRankOpen){
+          renderTotalRank();
+        }
+      }
+
+      if(totalRankFab){
+        totalRankFab.addEventListener('click', function(){
+          if(examInProgress || hasOpenModal()){ return; }
+          setTotalRankDrawer(!totalRankOpen);
+        });
+      }
+      if(totalRankBackdrop){
+        totalRankBackdrop.addEventListener('click', function(){
+          setTotalRankDrawer(false);
+        });
+      }
+      if(totalRankCloseBtn){
+        totalRankCloseBtn.addEventListener('click', function(){
+          setTotalRankDrawer(false);
+        });
+      }
+      if(totalRankRefreshBtn){
+        totalRankRefreshBtn.addEventListener('click', function(){
+          renderTotalRank();
+        });
+      }
+      document.addEventListener('keydown', function(e){
+        if(e.key !== 'Escape'){ return; }
+        if(totalRankOpen){
+          setTotalRankDrawer(false);
+          return;
+        }
+        // 作答中不允許按 Esc 誤關題目視窗
+        if(examInProgress){ return; }
+        if(wrongModal && wrongModal.classList.contains('show')){
+          closeModal(wrongModal);
+          if(reopenResultAfterWrong && lastResult && !lastResult.saved){
+            reopenResultAfterWrong = false;
+            openModal(resultModal);
+          }
+        }else if(rankModal && rankModal.classList.contains('show')){
+          closeModal(rankModal);
+        }else if(resultModal && resultModal.classList.contains('show')){
+          reopenResultAfterWrong = false;
+          closeModal(resultModal);
+        }
+      });
+
+      // 初始化（單次執行，確保按鈕鎖定、題庫篩選與顯示一致）
       refreshCategoryButtons();
+      resetExamState();
       setMode('work');
+      updateCurrentChoice();
     })();
   </script>
 </body>
