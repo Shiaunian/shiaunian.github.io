@@ -60,7 +60,6 @@ window.ACCOUNTS = [
   {"username":"4465","password":"0611","_comment":"詹偉維","welcome":"歡迎詹偉維"},
   {"username":"6299","password":"0522","_comment":"莊朝隆","welcome":"歡迎莊朝隆"},
   {"username":"1728","password":"0616","_comment":"呂汶芯","welcome":"歡迎呂汶芯"},
-  {"username":"5877","password":"0602","_comment":"侯芯筠","welcome":"歡迎侯芯筠", "isXray": true},
   {"username":"4655","password":"0814","_comment":"許博皓","welcome":"歡迎許博皓", "isXray": true},
   {"username":"4796","password":"0714","_comment":"陳冠伶","welcome":"歡迎陳冠伶"},
   {"username":"8732","password":"0701","_comment":"林御宸","welcome":"歡迎林御宸"},
@@ -69,5 +68,8 @@ window.ACCOUNTS = [
   {"username":"3740","password":"0708","_comment":"王筱媛","welcome":"歡迎王筱媛"},
   {"username":"9236","password":"1031","_comment":"黃柏康","welcome":"歡迎黃柏康"},
   {"username":"5034","password":"1017","_comment":"程旭華","welcome":"歡迎程旭華"},
-  {"username":"6263","password":"0702","_comment":"邱皇嘉","welcome":"歡迎邱皇嘉"}
+  {"username":"6263","password":"0702","_comment":"邱皇嘉","welcome":"歡迎邱皇嘉"},
+  {"username":"6859","password":"1221","_comment":"鄧金蓮","welcome":"歡迎鄧金蓮"},
+  {"username":"2178","password":"0216","_comment":"陳建和","welcome":"歡迎陳建和"},
+  {"username":"7060","password":"0509","_comment":"巫宣慧","welcome":"歡迎巫宣慧"}
 ];
