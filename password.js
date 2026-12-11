@@ -76,5 +76,7 @@ window.ACCOUNTS = [
   {"username":"0811","password":"0829","_comment":"賴紋玲","welcome":"歡迎賴紋玲"},
   {"username":"1223","password":"0107","_comment":"郝承祖","welcome":"歡迎郝承祖"},
   {"username":"7162","password":"0819","_comment":"姚苡綺","welcome":"歡迎姚苡綺"},
-  {"username":"9790","password":"0717","_comment":"黃佩琪","welcome":"歡迎黃佩琪"}
+  {"username":"9790","password":"0717","_comment":"黃佩琪","welcome":"歡迎黃佩琪"},
+  {"username":"8811","password":"0214","_comment":"霍秉豐","welcome":"歡迎霍秉豐"},
+  {"username":"8843","password":"1229","_comment":"周政勳","welcome":"歡迎周政勳"}
 ];
