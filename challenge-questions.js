@@ -2065,30 +2065,30 @@ window.QUESTION_BANK = {
         'にゅうこく <button class="audio-btn small" onclick="playAudio(\'audio/日文/入国.mp3\')">🔊</button>',
         'のりつぎ <button class="audio-btn small" onclick="playAudio(\'audio/日文/乗り継ぎ.mp3\')">🔊</button>',
         'とうじょうけん <button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券.mp3\')">🔊</button>',
-        'ボーディングパス <button class="audio-btn small" onclick="playAudio(\'audio/日文/ボーディングパス.mp3\')">🔊</button>'
+        'パスポート <button class="audio-btn small" onclick="playAudio(\'audio/日文/パスポート.mp3\')">🔊</button>'
       ], answer:0 },
     { text:'請問下列何者是「轉機」的意思?',
       options:[
         'にゅうこく <button class="audio-btn small" onclick="playAudio(\'audio/日文/入国.mp3\')">🔊</button>',
         'のりつぎ <button class="audio-btn small" onclick="playAudio(\'audio/日文/乗り継ぎ.mp3\')">🔊</button>',
         'とうじょうけん <button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券.mp3\')">🔊</button>',
-        'ボーディングパス <button class="audio-btn small" onclick="playAudio(\'audio/日文/ボーディングパス.mp3\')">🔊</button>'
+        'パスポート <button class="audio-btn small" onclick="playAudio(\'audio/日文/パスポート.mp3\')">🔊</button>'
       ], answer:1 },
     { text:'請問下列何者是「機票」的意思?',
       options:[
         'にゅうこく <button class="audio-btn small" onclick="playAudio(\'audio/日文/入国.mp3\')">🔊</button>',
         'のりつぎ <button class="audio-btn small" onclick="playAudio(\'audio/日文/乗り継ぎ.mp3\')">🔊</button>',
         'とうじょうけん <button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券.mp3\')">🔊</button>',
-        'ボーディングパス <button class="audio-btn small" onclick="playAudio(\'audio/日文/ボーディングパス.mp3\')">🔊</button>'
+        'パスポート <button class="audio-btn small" onclick="playAudio(\'audio/日文/パスポート.mp3\')">🔊</button>'
       ], answer:2 },
 
-    // 修正：護照題（原本選項錯）
+    // 修正：護照題改為 パスポート
     { text:'請問下列何者是「護照」的意思?',
       options:[
         'にゅうこく <button class="audio-btn small" onclick="playAudio(\'audio/日文/入国.mp3\')">🔊</button>',
         'のりつぎ <button class="audio-btn small" onclick="playAudio(\'audio/日文/乗り継ぎ.mp3\')">🔊</button>',
         'とうじょうけん <button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券.mp3\')">🔊</button>',
-        'ボーディングパス <button class="audio-btn small" onclick="playAudio(\'audio/日文/ボーディングパス.mp3\')">🔊</button>'
+        'パスポート <button class="audio-btn small" onclick="playAudio(\'audio/日文/パスポート.mp3\')">🔊</button>'
       ], answer:3 },
 
     { text:'請問下列何者是「手機」的意思?',
@@ -2365,19 +2365,19 @@ window.QUESTION_BANK = {
       ], answer:2 },
 
     { text:'翻譯題：我沒有拿 / 我沒有', options:[
-        'とうじょうけをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
+        'とうじょうけんをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
         'もっていません。<button class="audio-btn small" onclick="playAudio(\'audio/日文/持っていません。.mp3\')">🔊</button>',
         'ラインのあとろでおまちください。<button class="audio-btn small" onclick="playAudio(\'audio/日文/ラインの後ろでお待ちください。.mp3\')">🔊</button>'
       ], answer:1 },
 
     { text:'翻譯題：請拿出機票/登機證', options:[
-        'とうじょうけをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
+        'とうじょうけんをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
         'もっていません。<button class="audio-btn small" onclick="playAudio(\'audio/日文/持っていません。.mp3\')">🔊</button>',
         'ラインのあとろでおまちください。<button class="audio-btn small" onclick="playAudio(\'audio/日文/ラインの後ろでお待ちください。.mp3\')">🔊</button>'
       ], answer:0 },
 
     { text:'翻譯題：請在線後等候 / 請到線後等一下', options:[
-        'とうじょうけをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
+        'とうじょうけんをおねがいします。<button class="audio-btn small" onclick="playAudio(\'audio/日文/搭乗券をお願いします。.mp3\')">🔊</button>',
         'もっていません。<button class="audio-btn small" onclick="playAudio(\'audio/日文/持っていません。.mp3\')">🔊</button>',
         'ラインのあとろでおまちください。<button class="audio-btn small" onclick="playAudio(\'audio/日文/ラインの後ろでお待ちください。.mp3\')">🔊</button>'
       ], answer:1 },

@@ -199,62 +199,68 @@
     .btn-logout { background: #291623; border-color: #a63b69; color: #fce7f3; font-size: 14.5px; letter-spacing: .16em; text-indent: .16em; }
     .btn-logout:hover { background: #391e30; border-color: #cf5489; box-shadow: 0 0 0 1px rgba(207, 84, 137, .26); }
 
-    /* 最新公告區（深色俐落卡片） */
+    /* 最新公告區（單一容器＋分隔線列表） */
     .panel {
       margin: 0 2px;
-      background: #151b28;
+      background: #131926;
       border: 1px solid #263044;
       border-radius: 14px;
-      padding: 11px 10px 10px;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      overflow: hidden;
       min-width: 0;
     }
 
     .panel h2 {
       margin: 0;
+      padding: 10px 12px 9px;
       font-size: 16px;
       font-weight: 800;
       letter-spacing: .1em;
       color: #eef2ff;
       text-align: center;
+      background: #171e2d;
+      border-bottom: 1px solid #263044;
     }
 
     .notice-box {
       height: 300px;
       overflow-y: auto;
       overflow-x: hidden;
-      background: #0d121c;
-      border: 1px solid #20293b;
-      border-radius: 10px;
-      padding: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0;
       scrollbar-width: thin;
       scrollbar-color: #36435e transparent;
     }
 
-    .notice-box::-webkit-scrollbar { width: 6px; }
+    .notice-box::-webkit-scrollbar { width: 5px; }
     .notice-box::-webkit-scrollbar-track { background: transparent; }
     .notice-box::-webkit-scrollbar-thumb { background: #36435e; border-radius: 999px; }
 
     .notice-item {
-      padding: 10px 11px;
-      border-radius: 10px;
-      background: #161d2c;
-      border: 1px solid #263148;
+      padding: 11px 12px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #232d42;
       font-size: 14px;
       color: #e4ebf7;
       line-height: 1.66;
       overflow-wrap: anywhere;
     }
 
+    .notice-item:last-child {
+      border-bottom: none;
+    }
+
     .notice-item:has(.new-badge) {
-      background: #1a2234;
-      border-color: #313e5c;
-      border-left: 3px solid #e11d48;
+      background: rgba(225, 29, 72, 0.05);
     }
 
     .notice-main {
@@ -264,11 +270,8 @@
 
     .notice-detail {
       display: block;
-      margin-top: 7px;
-      padding: 7px 10px;
-      border-left: 3px solid #52628a;
-      border-radius: 0 8px 8px 0;
-      background: #101623;
+      margin-top: 6px;
+      padding: 0;
       color: #c5cfe3;
       font-size: 13px;
       line-height: 1.72;
@@ -282,11 +285,8 @@
 
     .notice-list {
       display: block;
-      margin-top: 7px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #101623;
-      border: 1px solid #232d42;
+      margin-top: 6px;
+      padding: 0;
       color: #c8d2e6;
       font-size: 13px;
       line-height: 1.76;
@@ -1190,9 +1190,9 @@
 
     #notices .notice-item.search-hit{
       outline: 2px solid #f87171;
-      outline-offset: 0;
+      outline-offset: -2px;
       background-color: #262236 !important;
-      box-shadow: 0 0 0 3px rgba(248,113,113,.22);
+      box-shadow: inset 0 0 0 2px rgba(248,113,113,.22);
     }
 
     /* ===== 教程專屬獨立結構與深色雙欄卡片樣式（僅作用域於 #modal-tutorial） ===== */
