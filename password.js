@@ -81,5 +81,6 @@ window.ACCOUNTS = [
   {"username":"8843","password":"1229","_comment":"周政勳","welcome":"歡迎周政勳"},
   {"username":"1745","password":"1027","_comment":"張鈺婷","welcome":"歡迎張鈺婷"},
   {"username":"6022","password":"1024","_comment":"項金美","welcome":"歡迎項金美"},
+  {"username":"7410","password":"0901","_comment":"林靜如","welcome":"歡迎林靜如"},
   {"username":"7410","password":"0901","_comment":"項金美","welcome":"歡迎林靜如"}
 ];
